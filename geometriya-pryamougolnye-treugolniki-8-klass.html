@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прямоугольные треугольники — тест, 8 класс</title>
+<style>
+:root{color-scheme:light;--ink:#142e28;--muted:#445b54;--green:#125543;--dark:#113c32;--cream:#f5f7ef;--lime:#e2efbb;--line:#c9d8ce;--white:#fff;--warn:#6a360e}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+[hidden]{display:none!important}.wrap{width:min(calc(100% - 32px),820px);margin:0 auto}
+header{background:var(--dark);color:white;padding:32px 0 36px;border-bottom:5px solid #cde58e}
+header p{color:#d9efae;font-weight:650;margin:0 0 8px}h1,h2,h3{line-height:1.19;margin:0}h1{font-size:clamp(1.7rem,5vw,3rem);letter-spacing:-.025em;max-width:22ch}
+main{padding:24px 0 42px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,4vw,29px)}
+.card h2{font-size:1.46rem}p{margin:0 0 12px}.intro{margin:12px 0 18px;color:var(--muted)}
+ul,ol{padding-left:1.4em;margin:0 0 22px}li+li{margin-top:5px}
+form label{display:block;margin-bottom:5px;font-weight:700}input:not([type=radio]){font:inherit;padding:10px 12px;min-height:46px;border-radius:8px;border:1px solid #77998a;max-width:100%;color:var(--ink);background:#fff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+button{font:inherit;font-weight:700;cursor:pointer;border:1px solid transparent;border-radius:8px;padding:10px 15px;min-height:44px;background:var(--green);color:white}
+button.secondary{background:#fff;color:var(--green);border-color:#87a899}button:disabled{cursor:default;opacity:.46}
+button:not(:disabled):hover{filter:brightness(.91)}:focus-visible{outline:3px solid #ab570e;outline-offset:3px}
+.status{position:sticky;top:0;z-index:2;background:var(--cream);padding:7px 0 12px;margin-top:-7px}
+.status-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 12px;background:var(--lime);border:1px solid #b4cb87;border-radius:13px;padding:10px 15px;color:#21432a;font-weight:650}
+time{font-variant-numeric:tabular-nums;font-size:1.34rem;font-weight:800;color:#163828}
+.jump{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:7px;margin:0 0 16px}.jump button{padding:5px;background:#fff;color:#325149;border-color:#99b4a7}.jump button[data-answered="true"]{background:var(--lime);border-color:#98b067}.jump button[aria-current="step"]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.notice{padding:10px 13px;border-radius:8px;background:#fff0dc;color:var(--warn);margin:0 0 13px}.notice:empty{display:none}.error{color:#8c251e;margin:9px 0 0}.error:empty{display:none}
+.meta{font-size:.93rem;color:var(--muted);margin-bottom:8px}.protected{user-select:none;-webkit-user-select:none}.stem{font-weight:670;font-size:clamp(1.1rem,3.5vw,1.34rem);margin:0 0 16px}
+.math{display:block;font-size:clamp(1.18rem,4.8vw,1.55rem);margin-top:5px}
+fieldset{border:0;padding:0;margin:0;min-width:0}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}.choice{cursor:pointer;display:flex;align-items:center;gap:9px;padding:10px 11px;min-height:48px;border:1px solid var(--line);border-radius:9px;overflow-wrap:anywhere}.choice:has(:checked){background:var(--lime);border-color:#648044}.choice input{accent-color:var(--green);width:18px;height:18px;flex:0 0 auto;margin:0}
+.quiz-footer{justify-content:space-between}.quiz-footer div{display:flex;gap:8px;flex-wrap:wrap}
+.diagram{display:block;width:min(100%,238px);height:auto;background:#f1f6ed;border-radius:10px;margin:0 0 15px;color:var(--ink)}
+.diagram text{font-size:19px;font-weight:700;fill:currentColor}.diagram path{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round}.diagram .altitude{stroke:var(--green);stroke-dasharray:5 4}.diagram .mark{stroke:var(--green);stroke-width:1.8}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}.results div{background:var(--cream);border-radius:9px;padding:8px 12px}.results dt{color:var(--muted);font-size:.9rem}.results dd{margin:3px 0 0;font-size:1.15rem;font-weight:800;overflow-wrap:anywhere}
+#review-form{margin-top:14px}.review-entry{padding:14px 0;border-top:1px solid var(--line);margin-top:16px}.review-entry h3{margin-bottom:9px}.review-entry ol{margin-bottom:0}#review{margin-top:15px}
+@media(max-width:590px){header{padding:22px 0 25px}main{padding-top:16px}.jump{grid-template-columns:repeat(5,minmax(0,1fr))}.choices{grid-template-columns:1fr}.results{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p>Геометрия · 8 класс</p>
+<h1>Прямоугольные треугольники</h1>
+</div></header>
+<main class="wrap">
+<section id="intro" class="card">
+<h2>Перед началом</h2>
+<p class="intro">15 заданий · 20 минут · максимум 15 баллов</p>
+<ul>
+<li>В каждом задании выбери один из четырёх вариантов ответа. За верный ответ — 1 балл.</li>
+<li>К вопросам можно возвращаться. За пропуск начисляется 0 баллов.</li>
+<li>Когда время истечёт, тест завершится автоматически. В этом браузере доступна одна попытка.</li>
+<li>При уходе со страницы таймер продолжает идти. Переключения вкладки отображаются в результате.</li>
+</ul>
+<form id="start-form">
+<label for="surname">Фамилия</label>
+<input id="surname" maxlength="80" required autocomplete="family-name" placeholder="Введите фамилию">
+<div class="actions"><button id="start-button" type="submit">Начать тест</button></div>
+</form>
+</section>
+<p id="storage-error" class="error notice" role="alert"></p>
+<section id="quiz" hidden>
+<div class="status"><div class="status-inner"><span>Осталось <time id="clock" role="timer"></time></span><span id="progress" aria-live="polite"></span></div></div>
+<p class="notice" id="warning" role="status"></p>
+<nav class="jump" id="jump" aria-label="Переход к заданию"></nav>
+<article class="card">
+<p id="position" class="meta"></p>
+<div class="protected" id="question-area">
+<h2 id="stem" class="stem" tabindex="-1"></h2>
+<div id="figure" hidden></div>
+<fieldset id="choices" class="choices"><legend class="sr">Выбери один ответ</legend></fieldset>
+</div>
+<div class="actions quiz-footer">
+<div><button class="secondary" type="button" id="previous">Назад</button><button class="secondary" type="button" id="next">Далее</button></div>
+<button type="button" id="finish">Завершить тест</button>
+</div>
+</article>
+</section>
+<section id="result" class="card" hidden>
+<h2 id="result-title" tabindex="-1">Результат теста</h2>
+<p class="intro" id="result-caption"></p>
+<dl class="results" id="summary"></dl>
+<div class="actions"><button type="button" id="review-button" aria-expanded="false" aria-controls="review-form">Открыть разбор ошибок</button></div>
+<form id="review-form" hidden>
+<label for="teacher-code">Введите код учителя</label>
+<input id="teacher-code" type="password" inputmode="numeric" autocomplete="off" required aria-describedby="code-error">
+<div class="actions"><button type="submit">Проверить код</button></div>
+<p id="code-error" class="error" role="alert"></p>
+</form>
+<div id="review" hidden aria-live="polite"></div>
+</section>
+</main>
+<script>
+"use strict";
+const questions = [
+  {
+    "id": "q1",
+    "prompt": "Катеты прямоугольного треугольника равны 9 см и 12 см. Найди гипотенузу.",
+    "choices": [
+      "21 см",
+      "15 см",
+      "√63 см",
+      "18 см"
+    ],
+    "correct": 1,
+    "steps": [
+      "Обозначим гипотенузу через c. По теореме Пифагора c² = 9² + 12².",
+      "Складываем квадраты: 81 + 144 = 225.",
+      "Берём положительный квадратный корень: c = √225 = 15 см."
+    ],
+    "expression": "",
+    "diagram": ""
+  },
+  {
+    "id": "q2",
+    "prompt": "Гипотенуза прямоугольного треугольника равна 25 см, один катет — 7 см. Найди второй катет.",
+    "choices": [
+      "18 см",
+      "√674 см",
+      "22 см",
+      "24 см"
+    ],
+    "correct": 3,
+    "steps": [
+      "Обозначим второй катет через b. По теореме Пифагора b² + 7² = 25².",
+      "Вычисляем b² = 625 − 49 = 576.",
+      "Значит, b = √576 = 24 см."
+    ],
+    "expression": "",
+    "diagram": ""
+  },
+  {
+    "id": "q3",
+    "prompt": "Какие длины сторон могут принадлежать прямоугольному треугольнику?",
+    "choices": [
+      "8 см, 15 см, 17 см",
+      "6 см, 9 см, 12 см",
+      "7 см, 10 см, 12 см",
+      "9 см, 12 см, 16 см"
+    ],
+    "correct": 0,
+    "steps": [
+      "Для каждого набора сравним квадрат наибольшей стороны с суммой квадратов двух меньших. Равенство означает, что треугольник прямоугольный.",
+      "Для 8, 15 и 17 получаем 64 + 225 = 289 = 17².",
+      "В остальных вариантах получаем 117 ≠ 144, 149 ≠ 144 и 225 ≠ 256. Подходит только набор 8 см, 15 см, 17 см."
+    ],
+    "expression": "",
+    "diagram": ""
+  },
+  {
+    "id": "q4",
+    "prompt": "В треугольнике ABC угол C прямой, BC = 6 см, AC = 8 см. Найди sin A.",
+    "choices": [
+      "4/5",
+      "3/4",
+      "3/5",
+      "4/3"
+    ],
+    "correct": 2,
+    "steps": [
+      "Сторона BC лежит напротив угла A, а AB — гипотенуза.",
+      "По теореме Пифагора AB = √(6² + 8²) = 10 см.",
+      "Синус острого угла равен отношению противолежащего катета к гипотенузе: sin A = BC/AB = 6/10 = 3/5."
+    ],
+    "expression": "",
+    "diagram": "right"
+  },
+  {
+    "id": "q5",
+    "prompt": "Чему равен тангенс угла 60°?",
+    "choices": [
+      "√3/3",
+      "√3",
+      "1/2",
+      "√3/2"
+    ],
+    "correct": 1,
+    "steps": [
+      "Используем формулу tg 60° = sin 60° / cos 60°.",
+      "Подставляем табличные значения: sin 60° = √3/2, cos 60° = 1/2.",
+      "Делим (√3/2) на (1/2). Получаем √3."
+    ],
+    "expression": "",
+    "diagram": ""
+  },
+  {
+    "id": "q6",
+    "prompt": "Угол α острый. Известно, что sin α = 12/13, а cos α = 5/13. Найди ctg α.",
+    "choices": [
+      "12/5",
+      "12/13",
+      "5/13",
+      "5/12"
+    ],
+    "correct": 3,
+    "steps": [
+      "Котангенс острого угла равен отношению косинуса к синусу: ctg α = cos α / sin α.",
+      "Подставляем данные: (5/13) / (12/13).",
+      "Сокращаем общий знаменатель. Получаем 5/12."
+    ],
+    "expression": "",
+    "diagram": ""
+  },
+  {
+    "id": "q7",
+    "prompt": "Упрости выражение. Угол α острый.",
+    "choices": [
+      "2",
+      "1",
+      "0",
+      "4"
+    ],
+    "correct": 0,
+    "steps": [
+      "По основному тождеству sin² α + cos² α = 1.",
+      "Тангенс и котангенс острого угла взаимно обратны, поэтому tg α · ctg α = 1.",
+      "Складываем результаты: 1 + 1 = 2."
+    ],
+    "expression": "sin² α + cos² α + tg α · ctg α",
+    "diagram": ""
+  },
+  {
+    "id": "q8",
+    "prompt": "Упрости выражение. Угол α острый.",
+    "choices": [
+      "cos α",
+      "tg α",
+      "sin α",
+      "sin² α"
+    ],
+    "correct": 2,
+    "steps": [
+      "По основному тождеству 1 − cos² α = sin² α.",
+      "Заменяем числитель: (1 − cos² α) / sin α = sin² α / sin α.",
+      "Так как sin α > 0, сокращаем на sin α. Получаем sin α."
+    ],
+    "expression": "(1 − cos² α) / sin α",
+    "diagram": ""
+  },
+  {
+    "id": "q9",
+    "prompt": "Упрости выражение. Угол α острый.",
+    "choices": [
+      "sin² α",
+      "1",
+      "cos² α",
+      "1 + tg² α"
+    ],
+    "correct": 1,
+    "steps": [
+      "Заменяем tg² α на sin² α / cos² α. У острого угла cos α > 0.",
+      "Умножаем на cos² α и получаем cos² α + sin² α.",
+      "По основному тригонометрическому тождеству сумма равна 1."
+    ],
+    "expression": "(1 + tg² α) · cos² α",
+    "diagram": ""
+  },
+  {
+    "id": "q10",
+    "prompt": "Какой знак нужно поставить вместо квадрата?",
+    "choices": [
+      "<",
+      "=",
+      "По данным определить нельзя",
+      ">"
+    ],
+    "correct": 3,
+    "steps": [
+      "Используем формулу дополнительных углов: sin 42° = cos 48°.",
+      "На промежутке от 0° до 90° косинус убывает. Поскольку 34° < 48°, cos 34° > cos 48°.",
+      "Значит, cos 34° > sin 42°. Ставим знак >."
+    ],
+    "expression": "cos 34°  □  sin 42°",
+    "diagram": ""
+  },
+  {
+    "id": "q11",
+    "prompt": "Какой знак нужно поставить вместо квадрата?",
+    "choices": [
+      "<",
+      ">",
+      "По данным определить нельзя",
+      "="
+    ],
+    "correct": 0,
+    "steps": [
+      "Тангенс возрастает при увеличении острого угла.",
+      "Сравниваем углы: 40° < 55°.",
+      "Значит, tg 40° < tg 55°. Ставим знак <."
+    ],
+    "expression": "tg 40°  □  tg 55°",
+    "diagram": ""
+  },
+  {
+    "id": "q12",
+    "prompt": "В прямоугольном треугольнике ABC высота CH опущена из вершины прямого угла C на гипотенузу AB. AH = 4 см, HB = 9 см. Найди CH.",
+    "choices": [
+      "13 см",
+      "√13 см",
+      "6 см",
+      "36 см"
+    ],
+    "correct": 2,
+    "steps": [
+      "Квадрат высоты к гипотенузе равен произведению отрезков, на которые высота делит гипотенузу.",
+      "Подставляем: CH² = AH · HB = 4 · 9 = 36.",
+      "Высота положительна, значит CH = √36 = 6 см."
+    ],
+    "expression": "",
+    "diagram": "altitude"
+  },
+  {
+    "id": "q13",
+    "prompt": "В треугольнике ABC угол C прямой, CH — высота к гипотенузе AB. Известно, что AB = 25 см и AH = 9 см. Найди катет AC.",
+    "choices": [
+      "20 см",
+      "15 см",
+      "12 см",
+      "16 см"
+    ],
+    "correct": 1,
+    "steps": [
+      "AH — проекция катета AC на гипотенузу AB.",
+      "По свойству катета AC² = AB · AH = 25 · 9 = 225.",
+      "Значит, AC = √225 = 15 см."
+    ],
+    "expression": "",
+    "diagram": "altitude"
+  },
+  {
+    "id": "q14",
+    "prompt": "В треугольнике ABC угол C прямой, AB = 18 см и ∠A = 30°. Найди катеты BC, AC и угол B.",
+    "choices": [
+      "BC = 9√3 см, AC = 9 см, ∠B = 60°",
+      "BC = 9 см, AC = 9√3 см, ∠B = 30°",
+      "BC = 9 см, AC = 18√3 см, ∠B = 60°",
+      "BC = 9 см, AC = 9√3 см, ∠B = 60°"
+    ],
+    "correct": 3,
+    "steps": [
+      "Острые углы в сумме дают 90°, поэтому ∠B = 90° − 30° = 60°.",
+      "Сторона BC лежит напротив A. Значит, BC = AB · sin 30° = 18 · 1/2 = 9 см.",
+      "Катет AC прилежит к A. Значит, AC = AB · cos 30° = 18 · √3/2 = 9√3 см."
+    ],
+    "expression": "",
+    "diagram": "right"
+  },
+  {
+    "id": "q15",
+    "prompt": "В треугольнике ABC угол C прямой, AC = 10 см, tg A = 3/4. Найди катет BC и гипотенузу AB.",
+    "choices": [
+      "BC = 7,5 см, AB = 12,5 см",
+      "BC = 12,5 см, AB = 7,5 см",
+      "BC = 7,5 см, AB = 17,5 см",
+      "BC = 6 см, AB = 12,5 см"
+    ],
+    "correct": 0,
+    "steps": [
+      "По определению tg A = BC/AC = 3/4.",
+      "Поэтому BC = 10 · 3/4 = 7,5 см.",
+      "По теореме Пифагора AB = √(10² + 7,5²) = √156,25 = 12,5 см."
+    ],
+    "expression": "",
+    "diagram": "right"
+  }
+];
+const diagrams = {
+  "right": "<svg viewBox=\"0 0 310 195\" role=\"img\" aria-label=\"Схема треугольника ABC. Прямой угол при C.\" class=\"diagram\"><path class=\"triangle\" d=\"M30 157 L257 35 L257 157 Z\"/><path class=\"mark\" d=\"M238 157 V138 H257\"/><text x=\"11\" y=\"178\">A</text><text x=\"265\" y=\"35\">B</text><text x=\"265\" y=\"178\">C</text></svg>",
+  "altitude": "<svg viewBox=\"0 0 310 195\" role=\"img\" aria-label=\"Высота CH проведена из вершины прямого угла C к гипотенузе AB.\" class=\"diagram\"><path class=\"triangle\" d=\"M28 155 L118 35 L278 155 Z\"/><path class=\"altitude\" d=\"M118 35 V155\"/><path class=\"mark\" d=\"M110.8 44.6 L120.4 51.8 L127.6 42.2 M118 141 H132 V155\"/><text x=\"10\" y=\"177\">A</text><text x=\"284\" y=\"177\">B</text><text x=\"110\" y=\"26\">C</text><text x=\"110\" y=\"177\">H</text></svg>"
+};
+const $ = id => document.getElementById(id);
+const bank = new Map(questions.map(question => [question.id, question]));
+const total = questions.length;
+const duration = 20 * 60 * 1000;
+const storageKey = "geometry8-right-triangles-20261129-v1";
+const teacherPin = "345";
+let attempt = null;
+let interval = null;
+let warned = false;
+
+function shuffled(items) {
+  const copy = [...items];
+  for (let index = copy.length - 1; index > 0; index--) {
+    const target = Math.floor(Math.random() * (index + 1));
+    [copy[index], copy[target]] = [copy[target], copy[index]];
+  }
+  return copy;
+}
+
+function readAttempt() {
+  const saved = localStorage.getItem(storageKey);
+  return saved ? JSON.parse(saved) : null;
+}
+
+function storageError() {
+  $("storage-error").textContent = "Не удалось сохранить попытку. Откройте скачанный файл в браузере с разрешённым локальным хранилищем.";
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(attempt));
+    $("storage-error").textContent = "";
+    return true;
+  } catch {
+    storageError();
+    return false;
+  }
+}
+
+function show(screen) {
+  for (const name of ["intro", "quiz", "result"]) $(name).hidden = name !== screen;
+}
+
+function textNode(tag, content, className = "") {
+  const node = document.createElement(tag);
+  node.textContent = content;
+  if (className) node.className = className;
+  return node;
+}
+
+function formatTime(milliseconds) {
+  const seconds = Math.max(0, Math.ceil(milliseconds / 1000));
+  return [Math.floor(seconds / 60), seconds % 60].map(value => String(value).padStart(2, "0")).join(":");
+}
+
+function answered(id) {
+  return Object.hasOwn(attempt.answers, id);
+}
+
+function answeredCount() {
+  return Object.keys(attempt.answers).length;
+}
+
+function renderProgress() {
+  $("progress").textContent = "Выполнено " + answeredCount() + " из " + total;
+  Array.from($("jump").children).forEach((button, index) => {
+    button.dataset.answered = answered(attempt.order[index]) ? "true" : "false";
+    const status = answered(attempt.order[index]) ? "есть ответ" : "без ответа";
+    button.setAttribute("aria-label", "Задание " + (index + 1) + ", " + status);
+    if (index === attempt.position) button.setAttribute("aria-current", "step");
+    else button.removeAttribute("aria-current");
+  });
+}
+
+function renderQuestion(moveFocus = false) {
+  const id = attempt.order[attempt.position];
+  const question = bank.get(id);
+  $("position").textContent = "Задание " + (attempt.position + 1) + " из " + total + " · 1 балл";
+  $("stem").textContent = question.prompt;
+  if (question.expression) $("stem").append(textNode("span", question.expression, "math"));
+  const figure = $("figure");
+  figure.innerHTML = diagrams[question.diagram] ?? "";
+  figure.hidden = !question.diagram;
+  const fieldset = $("choices");
+  const legend = fieldset.querySelector("legend");
+  fieldset.replaceChildren(legend);
+  for (const choiceIndex of attempt.choiceOrder[id]) {
+    const label = textNode("label", "", "choice");
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "answer";
+    radio.value = choiceIndex;
+    radio.checked = attempt.answers[id] === choiceIndex;
+    radio.addEventListener("change", () => {
+      if (checkTime()) {
+        attempt.answers[id] = choiceIndex;
+        save();
+        renderProgress();
+      }
+    });
+    label.append(radio, textNode("span", question.choices[choiceIndex]));
+    fieldset.append(label);
+  }
+  $("previous").disabled = attempt.position === 0;
+  $("next").disabled = attempt.position === total - 1;
+  renderProgress();
+  if (moveFocus) $("stem").focus({preventScroll:true});
+}
+
+function go(index) {
+  if (index < 0 || index >= total || !checkTime()) return;
+  attempt.position = index;
+  save();
+  renderQuestion(true);
+}
+
+function checkTime() {
+  if (!attempt || attempt.status !== "active") return false;
+  const remaining = attempt.endsAt - Date.now();
+  $("clock").textContent = formatTime(remaining);
+  if (remaining <= 0) {
+    complete("timeout");
+    return false;
+  }
+  return true;
+}
+
+function showWarning() {
+  $("warning").textContent = "Зафиксировано переключение вкладки или сворачивание страницы. Всего: " + attempt.switches + ". Можно продолжить тест.";
+}
+
+function openQuiz() {
+  if (!checkTime()) return;
+  show("quiz");
+  $("jump").replaceChildren(...attempt.order.map((_, index) => {
+    const button = textNode("button", String(index + 1));
+    button.type = "button";
+    button.addEventListener("click", () => go(index));
+    return button;
+  }));
+  renderQuestion(true);
+  if (!document.hidden && attempt.away) {
+    attempt.away = false;
+    save();
+    warned = true;
+  }
+  if (warned) showWarning();
+  clearInterval(interval);
+  interval = setInterval(checkTime, 250);
+}
+
+function complete(reason) {
+  if (attempt.status !== "active") return;
+  const now = Date.now();
+  attempt.reason = now >= attempt.endsAt ? "timeout" : reason;
+  attempt.completedAt = Math.min(now, attempt.endsAt);
+  attempt.status = "complete";
+  save();
+  openResult();
+}
+
+function openResult() {
+  clearInterval(interval);
+  const points = questions.filter(question => attempt.answers[question.id] === question.correct).length;
+  const percent = points * 100 / total;
+  const grade = percent < 40 ? 2 : percent < 65 ? 3 : percent < 86 ? 4 : 5;
+  const data = [
+    ["Фамилия", attempt.surname], ["Баллы", points + " из " + total], ["Правильные ответы", new Intl.NumberFormat("ru", {maximumFractionDigits: 1}).format(percent) + "%"],
+    ["Оценка", "«" + grade + "»"], ["Затраченное время", formatTime(attempt.completedAt - attempt.startedAt)],
+    ["Переключения вкладки", String(attempt.switches)]
+  ];
+  $("summary").replaceChildren(...data.map(([label, value]) => {
+    const item = document.createElement("div");
+    item.append(textNode("dt", label), textNode("dd", value));
+    return item;
+  }));
+  $("result-caption").textContent = attempt.reason === "timeout" ? "Время истекло. Ответы сохранены." : "Попытка завершена.";
+  show("result");
+  $("result-title").focus({preventScroll:true});
+}
+
+function renderReview() {
+  const review = $("review");
+  const mistakes = attempt.order.flatMap((id, index) => {
+    const question = bank.get(id);
+    if (attempt.answers[id] === question.correct) return [];
+    const entry = textNode("article", "", "review-entry");
+    entry.append(
+      textNode("h3", "Задание " + (index + 1)),
+      textNode("p", question.prompt + (question.expression ? " " + question.expression : "")),
+      textNode("p", "Ответ ученика: " + (answered(id) ? question.choices[attempt.answers[id]] : "Нет ответа")),
+      textNode("p", "Правильный ответ: " + question.choices[question.correct])
+    );
+    if (question.diagram) {
+      const figure = document.createElement("div");
+      figure.innerHTML = diagrams[question.diagram];
+      entry.insertBefore(figure, entry.children[2]);
+    }
+    const steps = document.createElement("ol");
+    steps.append(...question.steps.map(step => textNode("li", step)));
+    entry.append(steps);
+    return [entry];
+  });
+  review.replaceChildren(...(mistakes.length ? mistakes : [textNode("p", "Все задания выполнены верно!")]));
+  review.hidden = false;
+}
+
+$("surname").addEventListener("input", event => event.target.setCustomValidity(""));
+$("start-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const surname = $("surname").value.trim();
+  if (!surname) {
+    $("surname").setCustomValidity("Введите фамилию.");
+    $("surname").reportValidity();
+    return;
+  }
+  try {
+    const saved = readAttempt();
+    if (saved) {
+      attempt = saved;
+      if (attempt.status === "complete") openResult();
+      else openQuiz();
+      return;
+    }
+  } catch {
+    storageError();
+    return;
+  }
+  const startedAt = Date.now();
+  attempt = {
+    surname, startedAt, endsAt: startedAt + duration, status: "active",
+    order: shuffled(questions.map(question => question.id)),
+    choiceOrder: Object.fromEntries(questions.map(question => [question.id, shuffled([0, 1, 2, 3])])),
+    answers: {}, position: 0, switches: 0, away: false
+  };
+  if (save()) openQuiz();
+  else attempt = null;
+});
+
+$("previous").addEventListener("click", () => go(attempt.position - 1));
+$("next").addEventListener("click", () => go(attempt.position + 1));
+$("finish").addEventListener("click", () => {
+  if (!checkTime()) return;
+  const unanswered = total - answeredCount();
+  if (!unanswered || window.confirm("Вопросов без ответа: " + unanswered + ". Завершить тест?")) complete("manual");
+  else checkTime();
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (!attempt || attempt.status !== "active" || !checkTime()) return;
+  if (document.hidden && !attempt.away) {
+    attempt.switches++;
+    attempt.away = true;
+    save();
+  } else if (!document.hidden && attempt.away) {
+    attempt.away = false;
+    warned = true;
+    save();
+    showWarning();
+  }
+});
+
+window.addEventListener("storage", event => {
+  if (event.key !== storageKey || !event.newValue) return;
+  const saved = JSON.parse(event.newValue);
+  if (!attempt || saved.status === "complete") {
+    attempt = saved;
+    if (attempt.status === "complete") openResult();
+    else openQuiz();
+  }
+});
+
+$("question-area").addEventListener("copy", event => event.preventDefault());
+for (const name of ["contextmenu", "paste"]) {
+  $("quiz").addEventListener(name, event => event.preventDefault());
+}
+
+$("review-button").addEventListener("click", () => {
+  $("review-form").hidden = !$("review-form").hidden;
+  $("review-button").setAttribute("aria-expanded", String(!$("review-form").hidden));
+  if (!$("review-form").hidden) $("teacher-code").focus();
+});
+$("review-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const input = $("teacher-code");
+  if (input.value.trim() !== teacherPin) {
+    $("code-error").textContent = "Неверный код";
+    input.select();
+    return;
+  }
+  $("code-error").textContent = "";
+  input.value = "";
+  $("review-form").hidden = true;
+  $("review-button").hidden = true;
+  renderReview();
+});
+
+try {
+  const probe = storageKey + "-probe";
+  localStorage.setItem(probe, "1");
+  localStorage.removeItem(probe);
+  attempt = readAttempt();
+  if (attempt?.status === "complete") openResult();
+  else if (attempt?.status === "active") openQuiz();
+} catch {
+  storageError();
+  $("start-button").disabled = true;
+}
+</script>
+</body>
+</html>
