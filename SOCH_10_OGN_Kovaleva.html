@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>СОЧ — 10 класс (ОГН) | Интерактивный тест</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+  <style>
+    .locked-select {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="locked-select bg-slate-100 text-slate-900 min-h-screen py-6 px-4" oncontextmenu="return false;">
+  <div class="max-w-3xl mx-auto">
+    <div class="bg-gradient-to-r from-blue-700 to-indigo-700 text-white rounded-2xl p-6 shadow-md mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+        <span class="bg-white/20 px-3 py-1 rounded-full">Алгебра и начала анализа • 10 класс (ОГН)</span>
+        <span class="bg-amber-300 text-slate-900 px-3 py-1 rounded-full">СОЧ • 10 заданий • 5 вариантов</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold mt-3">Суммативное оценивание</h1>
+      <p class="text-blue-100 text-sm mt-1">В каждом задании выберите один правильный ответ из пяти.</p>
+    </div>
+
+    <div id="alertBox" class="hidden mb-4 p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-sm font-medium flex items-center justify-between gap-3">
+      <span id="alertText"></span>
+      <span id="violationCounter" class="px-2.5 py-1 rounded-lg bg-amber-200 font-bold text-xs shrink-0"></span>
+    </div>
+
+    <div id="startPanel" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+      <h2 class="text-xl font-bold mb-2">Вход в тест</h2>
+      <p class="text-sm text-slate-600 mb-5">Введите фамилию и имя перед началом работы.</p>
+
+      <label for="fullNameInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+        Фамилия и имя ученика *
+      </label>
+      <input
+        id="fullNameInput"
+        type="text"
+        placeholder="Например: Смирнов Алексей"
+        autocomplete="off"
+        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 text-base"
+      />
+      <p id="fullNameError" class="hidden text-xs text-rose-600 font-semibold mt-1.5">
+        Введите фамилию и имя (минимум два слова).
+      </p>
+
+      <div class="mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-600 space-y-1">
+        <p class="font-semibold text-slate-800">Условия тестирования:</p>
+        <p>• 10 заданий (по 1 баллу за каждый верный ответ).</p>
+        <p>• Порядок вопросов и вариантов ответа перемешивается.</p>
+        <p>• Переключение вкладки или потеря фокуса фиксируются (лимит — 2 нарушения).</p>
+        <p>• Повторная попытка на этом браузере после завершения блокируется.</p>
+      </div>
+
+      <button
+        id="btnStart"
+        type="button"
+        class="mt-6 w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-base shadow cursor-pointer"
+      >
+        Начать тест
+      </button>
+    </div>
+
+    <div id="quizPanel" class="hidden bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-200">
+        <div>
+          <div class="text-xs text-slate-400 uppercase font-semibold">Участник</div>
+          <div id="activeStudentLabel" class="font-bold text-slate-800"></div>
+        </div>
+        <div class="text-right">
+          <div id="stepLabel" class="text-sm font-bold text-blue-700">Вопрос 1 из 10</div>
+          <div class="w-36 h-2 bg-slate-200 rounded-full overflow-hidden mt-1">
+            <div id="stepBar" class="h-full bg-blue-600 transition-all" style="width: 10%"></div>
+          </div>
+        </div>
+      </div>
+
+      <span id="topicBadge" class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 text-blue-700 mb-3"></span>
+      <h2 id="qTitle" class="text-lg sm:text-xl font-bold text-slate-900 mb-5 leading-snug"></h2>
+
+      <div id="qChoices" class="space-y-3 mb-7"></div>
+
+      <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+        <button
+          id="btnPrev"
+          type="button"
+          class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+        >
+          Назад
+        </button>
+        <div class="flex gap-3">
+          <button
+            id="btnNext"
+            type="button"
+            class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold cursor-pointer"
+          >
+            Далее
+          </button>
+          <button
+            id="btnFinish"
+            type="button"
+            class="hidden px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold cursor-pointer"
+          >
+            Завершить тест
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="finishPanel" class="hidden bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+      <div class="text-center pb-6 mb-6 border-b border-slate-200">
+        <span id="gradePill" class="inline-block px-4 py-1.5 rounded-full text-sm font-bold mb-3"></span>
+        <h2 class="text-2xl sm:text-3xl font-bold">Итоги теста</h2>
+        <p id="summaryStudent" class="text-slate-600 mt-1 text-sm sm:text-base"></p>
+
+        <div class="mt-5 inline-flex items-baseline gap-2 px-6 py-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <span id="finalPoints" class="text-4xl font-extrabold text-blue-700">0</span>
+          <span class="text-slate-500 font-semibold">/ 10 баллов</span>
+          <span id="finalPct" class="ml-3 px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 text-xs font-bold">0%</span>
+        </div>
+
+        <p id="autoNote" class="hidden mt-3 text-sm font-semibold text-rose-600"></p>
+
+        <button
+          id="btnRestartForKovaleva"
+          type="button"
+          class="hidden mt-5 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow cursor-pointer"
+        >
+          Пройти тест ещё раз
+        </button>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-slate-900">Разбор заданий и ошибок</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Введите цифровой код учителя для просмотра.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input
+              id="codeField"
+              type="password"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="Код"
+              class="w-28 px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
+            />
+            <button
+              id="btnOpenReview"
+              type="button"
+              class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold cursor-pointer"
+            >
+              Открыть
+            </button>
+          </div>
+        </div>
+        <p id="codeWrong" class="hidden text-xs text-rose-600 font-semibold mt-2">Неверный код учителя.</p>
+        <div id="reviewList" class="hidden mt-5 space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PIN = "012";
+      const SAVE_KEY = "soch_10_ogn_fresh_v3";
+      const LIMIT_VIOLATIONS = 2;
+      const LETTERS = ["А", "Б", "В", "Г", "Д"];
+
+      // Нормализация имени: убираем лишние пробелы, приводим к нижнему регистру, заменяем 'ё' на 'е'
+      function normalizeName(str) {
+        return str
+          .trim()
+          .toLowerCase()
+          .replace(/ё/g, "е")
+          .replace(/\s+/g, " ");
+      }
+
+      // Проверка, разрешено ли многократное прохождение для данного ФИО
+      function isUnlimitedStudent(rawName) {
+        const norm = normalizeName(rawName);
+        return (
+          norm === "ковалева ольга" ||
+          norm === "ольга ковалева"
+        );
+      }
+
+      const BANK = [
+        {
+          id: 1,
+          topic: "Тригонометрические уравнения",
+          text: "Решите уравнение \\(\\sin x = \\frac{1}{2}\\).",
+          choices: [
+            "\\((-1)^n \\frac{\\pi}{6} + \\pi n,\\; n \\in \\mathbb{Z}\\)",
+            "\\(\\pm \\frac{\\pi}{6} + 2\\pi n,\\; n \\in \\mathbb{Z}\\)",
+            "\\(\\frac{\\pi}{6} + \\pi n,\\; n \\in \\mathbb{Z}\\)",
+            "\\((-1)^n \\frac{\\pi}{3} + \\pi n,\\; n \\in \\mathbb{Z}\\)",
+            "\\(\\frac{5\\pi}{6} + 2\\pi n,\\; n \\in \\mathbb{Z}\\)"
+          ],
+          correct: 0,
+          explain: "При \\(|a| \\le 1\\) корни \\(\\sin x = a\\) находятся по формуле \\(x = (-1)^n \\arcsin a + \\pi n,\\; n \\in \\mathbb{Z}\\). Так как \\(\\arcsin\\left(\\frac{1}{2}\\right) = \\frac{\\pi}{6}\\), ответ: \\((-1)^n \\frac{\\pi}{6} + \\pi n,\\; n \\in \\mathbb{Z}\\)."
+        },
+        {
+          id: 2,
+          topic: "Тригонометрические уравнения",
+          text: "Найдите все корни уравнения \\(\\cos x = \\frac{\\sqrt{2}}{2}\\).",
+          choices: [
+            "\\(\\pm \\frac{\\pi}{4} + 2\\pi n,\\; n \\in \\mathbb{Z}\\)",
+            "\\((-1)^n \\frac{\\pi}{4} + \\pi n,\\; n \\in \\mathbb{Z}\\)",
+            "\\(\\frac{\\pi}{4} + \\pi n,\\; n \\in \\mathbb{Z}\\)",
+            "\\(\\pm \\frac{\\pi}{3} + 2\\pi n,\\; n \\in \\mathbb{Z}\\)",
+            "\\(\\pm \\frac{3\\pi}{4} + 2\\pi n,\\; n \\in \\mathbb{Z}\\)"
+          ],
+          correct: 0,
+          explain: "Для \\(\\cos x = a\\) применяется формула \\(x = \\pm \\arccos a + 2\\pi n,\\; n \\in \\mathbb{Z}\\). Так как \\(\\arccos\\left(\\frac{\\sqrt{2}}{2}\\right) = \\frac{\\pi}{4}\\), получаем \\(\\pm \\frac{\\pi}{4} + 2\\pi n,\\; n \\in \\mathbb{Z}\\)."
+        },
+        {
+          id: 3,
+          topic: "Тригонометрические уравнения",
+          text: "Решите уравнение \\(\\operatorname{tg} x = \\sqrt{3}\\).",
+          choices: [
+            "\\(\\frac{\\pi}{3} + \\pi n,\\; n \\in \\mathbb{Z}\\)",
+            "\\(\\pm \\frac{\\pi}{3} + \\pi n,\\; n \\in \\mathbb{Z}\\)",
+            "\\(\\frac{\\pi}{6} + \\pi n,\\; n \\in \\mathbb{Z}\\)",
+            "\\((-1)^n \\frac{\\pi}{3} + \\pi n,\\; n \\in \\mathbb{Z}\\)",
+            "\\(\\frac{\\pi}{3} + 2\\pi n,\\; n \\in \\mathbb{Z}\\)"
+          ],
+          correct: 0,
+          explain: "Общая формула для \\(\\operatorname{tg} x = a\\): \\(x = \\operatorname{arctg} a + \\pi n,\\; n \\in \\mathbb{Z}\\). Поскольку \\(\\operatorname{arctg}(\\sqrt{3}) = \\frac{\\pi}{3}\\), ответ: \\(\\frac{\\pi}{3} + \\pi n,\\; n \\in \\mathbb{Z}\\)."
+        },
+        {
+          id: 4,
+          topic: "Тригонометрические неравенства",
+          text: "Решите неравенство \\(\\cos x > -\\frac{1}{2}\\) на промежутке \\([0; \\pi]\\).",
+          choices: [
+            "\\(\\left[0;\\; \\frac{2\\pi}{3}\\right)\\)",
+            "\\(\\left(\\frac{2\\pi}{3};\\; \\pi\\right]\\)",
+            "\\(\\left[0;\\; \\frac{2\\pi}{3}\\right]\\)",
+            "\\(\\left[0;\\; \\frac{\\pi}{3}\\right)\\)",
+            "\\(\\left(\\frac{\\pi}{3};\\; \\pi\\right]\\)"
+          ],
+          correct: 0,
+          explain: "На \\([0; \\pi]\\) косинус убывает от \\(1\\) до \\(-1\\) и равен \\(-\\frac{1}{2}\\) при \\(x = \\frac{2\\pi}{3}\\). Строго больше \\(-\\frac{1}{2}\\) он на полуинтервале \\(\\left[0;\\; \\frac{2\\pi}{3}\\right)\\)."
+        },
+        {
+          id: 5,
+          topic: "Тригонометрические неравенства",
+          text: "Укажите решение неравенства \\(\\sin x \\le -\\frac{\\sqrt{2}}{2}\\) на промежутке \\([0; 2\\pi]\\).",
+          choices: [
+            "\\(\\left[\\frac{5\\pi}{4};\\; \\frac{7\\pi}{4}\\right]\\)",
+            "\\(\\left(\\frac{5\\pi}{4};\\; \\frac{7\\pi}{4}\\right)\\)",
+            "\\(\\left[0;\\; \\frac{5\\pi}{4}\\right] \\cup \\left[\\frac{7\\pi}{4};\\; 2\\pi\\right]\\)",
+            "\\(\\left[\\frac{\\pi}{4};\\; \\frac{3\\pi}{4}\\right]\\)",
+            "\\(\\left[\\frac{4\\pi}{3};\\; \\frac{5\\pi}{3}\\right]\\)"
+          ],
+          correct: 0,
+          explain: "На окружности на \\([0; 2\\pi]\\) ордината \\(\\sin x\\) не превосходит \\(-\\frac{\\sqrt{2}}{2}\\) на дуге между \\(\\frac{5\\pi}{4}\\) и \\(\\frac{7\\pi}{4}\\) включительно."
+        },
+        {
+          id: 6,
+          topic: "Элементы комбинаторики",
+          text: "Вычислите значение \\(C_6^2\\) (число сочетаний из 6 элементов по 2).",
+          choices: [
+            "15",
+            "30",
+            "12",
+            "36",
+            "20"
+          ],
+          correct: 0,
+          explain: "\\(C_6^2 = \\frac{6!}{2! \\cdot 4!} = \\frac{6 \\cdot 5}{2 \\cdot 1} = 15\\)."
+        },
+        {
+          id: 7,
+          topic: "Элементы комбинаторики",
+          text: "Сколькими способами можно расставить на полке 4 различные книги?",
+          choices: [
+            "24",
+            "16",
+            "12",
+            "8",
+            "64"
+          ],
+          correct: 0,
+          explain: "Число перестановок из \\(4\\) элементов равно \\(P_4 = 4! = 1 \\cdot 2 \\cdot 3 \\cdot 4 = 24\\)."
+        },
+        {
+          id: 8,
+          topic: "Элементы комбинаторики",
+          text: "В классе 10 учеников. Сколькими способами можно выбрать президента класса и его секретаря?",
+          choices: [
+            "90",
+            "45",
+            "20",
+            "100",
+            "80"
+          ],
+          correct: 0,
+          explain: "Размещение без повторений: \\(A_{10}^2 = 10 \\cdot 9 = 90\\)."
+        },
+        {
+          id: 9,
+          topic: "Теория вероятностей",
+          text: "Подбрасывают один правильный игральный кубик. Какова вероятность выпадения чётного числа очков?",
+          choices: [
+            "0,5",
+            "\\(\\frac{1}{6}\\)",
+            "\\(\\frac{1}{3}\\)",
+            "\\(\\frac{2}{3}\\)",
+            "0,25"
+          ],
+          correct: 0,
+          explain: "Всего исходов \\(6\\). Чётные грани: \\(2, 4, 6\\) — всего \\(3\\) благоприятных исхода. \\(P = \\frac{3}{6} = 0{,}5\\)."
+        },
+        {
+          id: 10,
+          topic: "Теория вероятностей",
+          text: "В лотерее 50 билетов, из них 4 выигрышных. Какова вероятность выиграть, купив один билет?",
+          choices: [
+            "0,08",
+            "0,04",
+            "0,12",
+            "0,80",
+            "0,20"
+          ],
+          correct: 0,
+          explain: "Вероятность выигрыша равна \\(P = \\frac{4}{50} = 0{,}08\\)."
+        }
+      ];
+
+      const appState = {
+        student: "",
+        items: [],
+        index: 0,
+        picked: {},
+        violations: 0,
+        active: false,
+        done: false
+      };
+
+      const startPanel = document.getElementById("startPanel");
+      const quizPanel = document.getElementById("quizPanel");
+      const finishPanel = document.getElementById("finishPanel");
+      const fullNameInput = document.getElementById("fullNameInput");
+      const fullNameError = document.getElementById("fullNameError");
+      const btnStart = document.getElementById("btnStart");
+      const btnRestartForKovaleva = document.getElementById("btnRestartForKovaleva");
+      const alertBox = document.getElementById("alertBox");
+      const alertText = document.getElementById("alertText");
+      const violationCounter = document.getElementById("violationCounter");
+
+      function mix(array) {
+        const out = array.slice();
+        for (let i = out.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = out[i];
+          out[i] = out[j];
+          out[j] = temp;
+        }
+        return out;
+      }
+
+      function prepareQuestions() {
+        return mix(BANK).map(function (item) {
+          const wrapped = item.choices.map(function (label, idx) {
+            return { label: label, right: idx === item.correct };
+          });
+          const mixedChoices = mix(wrapped);
+          let rightPos = 0;
+          for (let i = 0; i < mixedChoices.length; i++) {
+            if (mixedChoices[i].right) {
+              rightPos = i;
+              break;
+            }
+          }
+          return {
+            id: item.id,
+            topic: item.topic,
+            text: item.text,
+            choices: mixedChoices,
+            rightPos: rightPos,
+            explain: item.explain
+          };
+        });
+      }
+
+      function runMathJax(target) {
+        if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
+          window.MathJax.typesetPromise(target ? [target] : undefined).catch(function () {});
+        }
+      }
+
+      function registerViolation(msg) {
+        if (!appState.active || appState.done) return;
+        if (isUnlimitedStudent(appState.student)) {
+          return;
+        }
+        appState.violations += 1;
+        if (appState.violations > LIMIT_VIOLATIONS) {
+          completeQuiz(true, "Тест завершён автоматически: превышен лимит переключений вкладки.");
+        } else {
+          alertBox.classList.remove("hidden");
+          alertText.textContent = msg + " Лимит: " + LIMIT_VIOLATIONS + ".";
+          violationCounter.textContent = "Нарушений: " + appState.violations + " / " + LIMIT_VIOLATIONS;
+        }
+      }
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden && appState.active && !appState.done) {
+          registerViolation("Зафиксирован переход с вкладки теста.");
+        }
+      });
+
+      window.addEventListener("blur", function () {
+        if (appState.active && !appState.done) {
+          registerViolation("Окно браузера потеряло фокус.");
+        }
+      });
+
+      document.addEventListener("copy", function (e) {
+        if (!isUnlimitedStudent(appState.student)) {
+          e.preventDefault();
+        }
+      });
+
+      function startSessionForStudent(val) {
+        alertBox.classList.add("hidden");
+        appState.student = val;
+        appState.items = prepareQuestions();
+        appState.index = 0;
+        appState.picked = {};
+        appState.violations = 0;
+        appState.active = true;
+        appState.done = false;
+
+        document.getElementById("activeStudentLabel").textContent =
+          appState.student + (isUnlimitedStudent(appState.student) ? " (неограниченно попыток)" : "");
+        startPanel.classList.add("hidden");
+        finishPanel.classList.add("hidden");
+        quizPanel.classList.remove("hidden");
+        drawQuestion();
+      }
+
+      function onStartClick() {
+        const val = fullNameInput.value.trim();
+        const words = val.split(/\s+/).filter(Boolean);
+        if (val.length < 3 || words.length < 2) {
+          fullNameError.classList.remove("hidden");
+          fullNameInput.focus();
+          return;
+        }
+        fullNameError.classList.add("hidden");
+
+        // Если это Ковалева Ольга — разрешаем проходить тест многократно без блокировки
+        if (!isUnlimitedStudent(val)) {
+          try {
+            const saved = localStorage.getItem(SAVE_KEY);
+            if (saved) {
+              const parsed = JSON.parse(saved);
+              if (parsed && parsed.student && !isUnlimitedStudent(parsed.student)) {
+                showResults({
+                  student: parsed.student,
+                  points: parsed.points || 0,
+                  pct: parsed.pct || 0,
+                  violations: parsed.violations || 0,
+                  noteMsg: "Повторная попытка на этом устройстве заблокирована."
+                });
+                return;
+              }
+            }
+          } catch (err) {}
+        }
+
+        startSessionForStudent(val);
+      }
+
+      function drawQuestion() {
+        const current = appState.items[appState.index];
+        const total = appState.items.length;
+
+        document.getElementById("stepLabel").textContent = "Вопрос " + (appState.index + 1) + " из " + total;
+        document.getElementById("stepBar").style.width = (((appState.index + 1) / total) * 100) + "%";
+        document.getElementById("topicBadge").textContent = current.topic;
+        document.getElementById("qTitle").innerHTML = (appState.index + 1) + ". " + current.text;
+
+        const choicesBox = document.getElementById("qChoices");
+        choicesBox.innerHTML = "";
+        const chosenIdx = appState.picked[current.id];
+
+        current.choices.forEach(function (ch, idx) {
+          const isChosen = chosenIdx === idx;
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className =
+            "w-full text-left p-4 rounded-xl border-2 flex items-center gap-3.5 cursor-pointer transition " +
+            (isChosen
+              ? "border-blue-600 bg-blue-50 text-slate-900"
+              : "border-slate-200 bg-white hover:border-blue-300 text-slate-800");
+
+          button.innerHTML =
+            '<span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 ' +
+            (isChosen ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-700") +
+            '">' +
+            LETTERS[idx] +
+            "</span>" +
+            '<span class="text-base leading-snug">' +
+            ch.label +
+            "</span>";
+
+          button.addEventListener("click", function () {
+            appState.picked[current.id] = idx;
+            drawQuestion();
+          });
+          choicesBox.appendChild(button);
+        });
+
+        document.getElementById("btnPrev").disabled = appState.index === 0;
+        const atEnd = appState.index === total - 1;
+        document.getElementById("btnNext").classList.toggle("hidden", atEnd);
+        document.getElementById("btnFinish").classList.toggle("hidden", !atEnd);
+
+        runMathJax(quizPanel);
+      }
+
+      function completeQuiz(autoFlag, noteMsg) {
+        if (appState.done) return;
+        appState.done = true;
+        appState.active = false;
+
+        let points = 0;
+        appState.items.forEach(function (q) {
+          if (appState.picked[q.id] === q.rightPos) {
+            points += 1;
+          }
+        });
+
+        const total = appState.items.length;
+        const pct = Math.round((points / total) * 100);
+        const payload = {
+          student: appState.student,
+          points: points,
+          total: total,
+          pct: pct,
+          violations: appState.violations,
+          autoFlag: autoFlag,
+          noteMsg: noteMsg || ""
+        };
+
+        // Для Ковалевой Ольги не сохраняем блокировку повторных попыток
+        if (!isUnlimitedStudent(appState.student)) {
+          try {
+            localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
+          } catch (err) {}
+        }
+
+        showResults(payload);
+      }
+
+      function showResults(data) {
+        quizPanel.classList.add("hidden");
+        startPanel.classList.add("hidden");
+        finishPanel.classList.remove("hidden");
+        document.getElementById("reviewList").classList.add("hidden");
+        document.getElementById("codeField").value = "";
+
+        const canRepeat = isUnlimitedStudent(data.student);
+        document.getElementById("summaryStudent").textContent =
+          "Ученик: " +
+          data.student +
+          (canRepeat ? " • Режим многократных попыток" : " • Нарушений: " + data.violations);
+        document.getElementById("finalPoints").textContent = String(data.points);
+        document.getElementById("finalPct").textContent = data.pct + "%";
+
+        const pill = document.getElementById("gradePill");
+        if (data.pct >= 85) {
+          pill.className = "inline-block px-4 py-1.5 rounded-full text-sm font-bold mb-3 bg-emerald-100 text-emerald-800";
+          pill.textContent = "Отлично";
+        } else if (data.pct >= 65) {
+          pill.className = "inline-block px-4 py-1.5 rounded-full text-sm font-bold mb-3 bg-sky-100 text-sky-800";
+          pill.textContent = "Хорошо";
+        } else if (data.pct >= 40) {
+          pill.className = "inline-block px-4 py-1.5 rounded-full text-sm font-bold mb-3 bg-amber-100 text-amber-800";
+          pill.textContent = "Удовлетворительно";
+        } else {
+          pill.className = "inline-block px-4 py-1.5 rounded-full text-sm font-bold mb-3 bg-rose-100 text-rose-800";
+          pill.textContent = "Требует повторения";
+        }
+
+        const autoNote = document.getElementById("autoNote");
+        if (data.noteMsg) {
+          autoNote.textContent = data.noteMsg;
+          autoNote.classList.remove("hidden");
+        } else {
+          autoNote.classList.add("hidden");
+        }
+
+        if (canRepeat) {
+          btnRestartForKovaleva.classList.remove("hidden");
+        } else {
+          btnRestartForKovaleva.classList.add("hidden");
+        }
+
+        runMathJax(finishPanel);
+      }
+
+      function showTeacherReview() {
+        const box = document.getElementById("reviewList");
+        box.innerHTML = "";
+
+        const sourceList = appState.items.length
+          ? appState.items
+          : BANK.map(function (b) {
+              return {
+                id: b.id,
+                topic: b.topic,
+                text: b.text,
+                choices: b.choices.map(function (c, i) {
+                  return { label: c, right: i === b.correct };
+                }),
+                rightPos: b.correct,
+                explain: b.explain
+              };
+            });
+
+        sourceList.forEach(function (q, idx) {
+          const uIdx = appState.picked[q.id];
+          const ok = uIdx === q.rightPos;
+          const uText = uIdx !== undefined ? LETTERS[uIdx] + ". " + q.choices[uIdx].label : "Не выбрано";
+          const rText = LETTERS[q.rightPos] + ". " + q.choices[q.rightPos].label;
+
+          const card = document.createElement("div");
+          card.className =
+            "p-4 rounded-xl border " +
+            (ok ? "border-emerald-200 bg-emerald-50/50" : "border-rose-200 bg-rose-50/50");
+          card.innerHTML =
+            '<div class="flex items-center justify-between gap-2 mb-1">' +
+            '<span class="text-xs font-bold text-slate-500 uppercase">Задание ' + (idx + 1) + " • " + q.topic + "</span>" +
+            '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full ' +
+            (ok ? "bg-emerald-200 text-emerald-900" : "bg-rose-200 text-rose-900") +
+            '">' + (ok ? "Верно (+1)" : "Ошибка (0)") + "</span></div>" +
+            '<div class="font-semibold text-slate-900 mb-2">' + q.text + "</div>" +
+            '<div class="text-sm text-slate-700">Ответ ученика: <b>' + uText + "</b></div>" +
+            '<div class="text-sm text-emerald-900 mt-0.5">Правильный ответ: <b>' + rText + "</b></div>" +
+            '<div class="text-xs sm:text-sm text-slate-600 mt-2 pt-2 border-t border-slate-200">' + q.explain + "</div>";
+          box.appendChild(card);
+        });
+
+        box.classList.remove("hidden");
+        runMathJax(box);
+      }
+
+      btnStart.addEventListener("click", onStartClick);
+      fullNameInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") onStartClick();
+      });
+
+      btnRestartForKovaleva.addEventListener("click", function () {
+        const studentToRun = appState.student || "Ковалева Ольга";
+        startSessionForStudent(studentToRun);
+      });
+
+      document.getElementById("btnPrev").addEventListener("click", function () {
+        if (appState.index > 0) {
+          appState.index -= 1;
+          drawQuestion();
+        }
+      });
+
+      document.getElementById("btnNext").addEventListener("click", function () {
+        if (appState.index < appState.items.length - 1) {
+          appState.index += 1;
+          drawQuestion();
+        }
+      });
+
+      document.getElementById("btnFinish").addEventListener("click", function () {
+        completeQuiz(false, "");
+      });
+
+      document.getElementById("btnOpenReview").addEventListener("click", function () {
+        const entered = document.getElementById("codeField").value.trim();
+        const wrongEl = document.getElementById("codeWrong");
+        if (entered === TEACHER_PIN) {
+          wrongEl.classList.add("hidden");
+          showTeacherReview();
+        } else {
+          wrongEl.classList.remove("hidden");
+        }
+      });
+
+      try {
+        const saved = localStorage.getItem(SAVE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.student && !isUnlimitedStudent(parsed.student)) {
+            appState.student = parsed.student;
+            appState.violations = parsed.violations || 0;
+            appState.done = true;
+            showResults({
+              student: parsed.student,
+              points: parsed.points || 0,
+              pct: parsed.pct || 0,
+              violations: parsed.violations || 0,
+              noteMsg: parsed.noteMsg || "Повторная попытка на этом устройстве заблокирована."
+            });
+          }
+        }
+      } catch (err) {}
+
+      runMathJax(document.body);
+    })();
+
+  </script>
+</body>
+</html>
