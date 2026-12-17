@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Сечение параллелепипеда — СОЧ, 11 класс</title><style>
+:root{color-scheme:dark;--bg:#0c1425;--panel:#121e31;--line:#e6e9ef;--text:#f4f1eb;--muted:#a9b7c8;--gold:#f4cf80;--mint:#c9dfa4;--cyan:#a5d9ec;--coral:#ff9179;--teal:#68d9c6}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--text);background:radial-gradient(ellipse at 43% 26%,#14253b 0%,var(--bg) 75%);min-height:100dvh}button,select,input{font:inherit}button,select{color:var(--text);background:#1b2a40;border:1px solid #394b64;border-radius:9px;padding:10px 14px;cursor:pointer;min-height:44px}button:hover,select:hover{border-color:var(--cyan);background:#253952}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}button:disabled{opacity:.36;cursor:default}button.primary{background:var(--cyan);border-color:var(--cyan);color:#101e2c;font-weight:bold}button[aria-pressed="true"]{border-color:var(--gold)}.app{max-width:1500px;margin:auto;padding:clamp(12px,2.2vw,32px);min-height:100dvh;display:flex;flex-direction:column;gap:16px}header{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:clamp(26px,3.3vw,53px);font-weight:normal;letter-spacing:-.025em;color:var(--cyan);margin:0}header p{margin:7px 0 0;color:var(--muted);font-size:clamp(14px,1.35vw,19px)}.stage{flex:1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:clamp(12px,2vw,30px);align-items:center}.diagram{min-width:0;position:relative}svg{width:100%;height:auto;max-height:65vh;display:block;overflow:visible}.edge{stroke:var(--line);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.hidden{stroke:#a5afc0;stroke-dasharray:7 8;opacity:.65}.vlabel{font-size:25px;font-style:italic;fill:var(--line);paint-order:stroke;stroke:#101b2c;stroke-width:3px}.point-label{font-size:28px;font-style:italic;paint-order:stroke;stroke:#101b2c;stroke-width:4px}.given{fill:var(--coral)}.constructed{fill:var(--teal)}.aux{fill:#a3b7d5}.cut,.helper{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}.cut{stroke:var(--gold);stroke-width:3.8}.helper{stroke:#8caed9;stroke-width:2.3}.dot{stroke:#0c1425;stroke-width:1.8;vector-effect:non-scaling-stroke}.face{fill:#83cde0;fill-opacity:.14;stroke:none}.section-fill{fill:#6ee5c8;fill-opacity:.26}.explain{border-left:1px solid #33455c;padding:clamp(15px,2.5vw,35px);min-width:0}.stepindex{font:14px Georgia,serif;letter-spacing:.09em;color:var(--muted);text-transform:uppercase}.rule{color:var(--mint);font-size:clamp(22px,2.5vw,35px);margin:14px 0 12px;font-weight:normal}.explain h2{font-size:clamp(24px,3vw,45px);line-height:1.16;margin:0 0 16px;font-weight:normal}.details{font-size:clamp(20px,2.15vw,30px);line-height:1.4;margin:0;min-height:3.9em}.formula{color:var(--gold);font-size:clamp(22px,2.7vw,36px);line-height:1.25;margin-top:20px;min-height:1.6em}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:14px;color:var(--muted);justify-content:center;margin:6px 0 0}.swatch{width:19px;display:inline-block;border-top:3px solid var(--gold);vertical-align:middle;margin-right:5px}.swatch.dashed{border-top:2px dashed #8caed9}.swatch.dotkey{width:9px;height:9px;background:var(--coral);border:none;border-radius:50%}.controls{border:1px solid #30425b;background:#101c2f;border-radius:15px;padding:14px 17px;display:flex;flex-direction:column;gap:12px}.track{display:flex;align-items:center;gap:12px}.track input{width:100%;accent-color:var(--cyan);height:22px;cursor:pointer}.track span{font-size:14px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}.buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.speed{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px}.steps{display:flex;flex-wrap:wrap;gap:6px}.steps button{border-radius:50%;min-height:32px;width:32px;padding:0;font-size:15px;color:var(--muted);border-color:#30425b;background:transparent}.steps button.current{color:#142236;background:var(--gold);border-color:var(--gold);font-weight:bold}.steps button.done{color:var(--gold);border-color:#7a715d}.note{font-size:13px;color:var(--muted);line-height:1.4;text-align:center;margin:0}.check{border:1px solid #3a4e65;border-radius:9px;padding:12px 15px;margin-top:18px;color:var(--muted);font-size:15px;line-height:1.55}.check summary{cursor:pointer;color:var(--cyan)}.check p{margin:8px 0 2px}.status{min-height:1.2em;color:var(--muted);font-size:13px}.fullscreen-fallback{position:fixed;inset:0;z-index:99;background:var(--bg);overflow:auto;max-width:none}.fullscreen-fallback svg{max-height:65vh}
+@media(max-width:760px){.app{gap:10px}.stage{grid-template-columns:1fr;gap:9px}.explain{border-left:0;border-top:1px solid #33455c;padding:12px 4px}.rule{margin:6px 0}.explain h2{margin-bottom:8px}.details{min-height:0}.formula{margin-top:10px;min-height:0}.check{margin-top:9px}.legend{font-size:12px;gap:9px}svg{max-height:49vh}.controls{padding:10px}.buttons button{padding:8px 11px}.speed{margin-left:0}header button{font-size:13px;padding:9px}.note{font-size:12px}}
+@media(min-width:761px) and (max-height:760px){.app{gap:9px;padding:14px 24px}.controls{padding:9px 13px;gap:6px}.explain{padding-top:5px;padding-bottom:5px}.rule{margin:8px 0}.explain h2{margin-bottom:12px}svg{max-height:60vh}.note{font-size:11px}}
+
+.variantbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.variantbar button{border-radius:8px}.variantbar button.active{background:#acd6e7;color:#102034;border-color:#acd6e7;font-weight:bold}.variantbar .hint{font-size:14px;color:var(--muted);margin-left:auto}.explain{padding-top:10px;padding-bottom:10px}.note{text-align:left}.stage{grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr)}@media(max-width:760px){.stage{grid-template-columns:1fr}.variantbar .hint{margin-left:0;flex-basis:100%}}
+</style></head><body><main class="app" id="app">
+<header><div><h1>Сечение параллелепипеда</h1><p>11 класс · СОЧ за II четверть · задание № 7</p></div><button id="full" aria-label="Полноэкранный режим">⛶ На весь экран</button></header>
+<nav class="variantbar" aria-label="Выбор варианта"><button id="v1" class="active" aria-pressed="true">Вариант 1</button><button id="v2" aria-pressed="false">Вариант 2</button><span class="hint" id="given"></span></nav>
+<section class="stage"><div class="diagram">
+<svg id="diagram" viewBox="110 10 730 525" role="img" aria-label="Параллелепипед и построение сечения через E, F и K"></svg>
+<div class="legend"><span><i class="swatch dotkey"></i>Данные точки</span><span><i class="swatch"></i>Сечение</span><span><i class="swatch dashed"></i>Вспомогательные линии</span></div>
+</div><div class="explain" aria-live="polite"><div class="stepindex" id="stepindex"></div><div class="rule" id="rule"></div><h2 id="stepTitle"></h2><p id="details" class="details"></p><div id="formula" class="formula"></div>
+<details id="check" class="check" hidden><summary>Математическая проверка</summary><div id="checkText"></div></details></div></section>
+<section class="controls" aria-label="Управление анимацией"><div class="track"><input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Положение анимации"><span id="time"></span></div>
+<div class="buttons"><button id="play" class="primary">▶ Пуск</button><button id="pause">Ⅱ Пауза</button><button id="restart">↻ Повторить</button><button id="prev">← Назад</button><button id="next">Далее →</button><div class="speed"><label for="speed">Скорость</label><select id="speed"><option value=".5">0,5×</option><option value=".75">0,75×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></div></div><div id="steps" class="steps" aria-label="Этапы"></div></section><p class="note">Построение по рисункам. Доли рёбер для демонстрации выбраны близкими к изображению; штриховые стороны лежат в невидимых гранях. Пробел — пуск/пауза; стрелки — этапы; F — полный экран.</p><div id="status" class="status" role="status"></div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg', svg=$('diagram');
+const project=([x,y,z])=>[200+300*x+105*y,475-105*y-300*z];
+const vertices={A:[0,0,0],B:[1,0,0],C:[1,1,0],D:[0,1,0],A1:[0,0,1],B1:[1,0,1],C1:[1,1,1],D1:[0,1,1]};
+const faces={front:['A','B','B1','A1'],back:['D','C','C1','D1'],bottom:['A','B','C','D'],top:['A1','B1','C1','D1'],right:['B','C','C1','B1'],left:['A','D','D1','A1']};
+const vp={A:[-22,24],B:[8,26],C:[9,23],D:[-22,-9],A1:[-43,-5],B1:[7,17],C1:[8,-10],D1:[-39,-11]};
+const pLabels={E:[-36,-4],F:[-6,32],G:[10,24],K:[12,-9],P:[12,-9],Q:[-8,-12],R:[-32,-8],T:[9,8]};
+const el=(name,attrs,parent=svg)=>{const e=document.createElementNS(NS,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.appendChild(e);return e};
+let variant=1,points={},steps=[],total=0,current=0,playing=false,last=null,raf=0,rate=1,displayed=-1,draws=[],pointEls={},faceEls={},fill=null,fallback=false;
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>x*x*(3-2*x),stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const xy=k=>project(points[k]||vertices[k]), poly=keys=>keys.map(k=>xy(k).join(',')).join(' ');
+const path=(a,b,attrs,parent)=>{let [x,y]=xy(a),[u,v]=xy(b);return el('path',{d:'M '+x+' '+y+' L '+u+' '+v,...attrs},parent)};
+function geometry(v){
+ const e=3/5,f=1/2,a=f/e,b=v===1?19/18:14/15;
+ const backTop=f+b-a,backRight=(f+b-1)/a,bottomRight=(1-f)/b,leftTop=(a-f)/b;
+ const p={E:[0,0,e],F:[f,0,0],G:[1,bottomRight,0],R:[0,leftTop,1],T:[f+b,1,0]};
+ if(v===1){p.K=[1,1,backRight];p.Q=[backTop,1,1];}else{p.K=[backTop,1,1];p.P=[1,1,backRight];}
+ const order=v===1?['E','F','G','K','Q','R']:['E','F','G','P','K','R'];
+ // Verify intersection with every edge of the unit cube.
+ const value=([x,y,z])=>x-b*y+a*z-f;
+ const edges=[];for(let axis=0;axis<3;axis++)for(let i=0;i<2;i++)for(let j=0;j<2;j++){
+  const u=[0,0,0],w=[0,0,0];u[(axis+1)%3]=w[(axis+1)%3]=i;u[(axis+2)%3]=w[(axis+2)%3]=j;w[axis]=1;
+  const fu=value(u),fw=value(w);if(fu*fw<0){const t=fu/(fu-fw);edges.push(u.map((x,k)=>x+t*(w[k]-x)));}
+ }
+ if(edges.length!==6||order.some(k=>Math.abs(value(p[k]))>1e-9||!edges.some(q=>q.every((x,i)=>Math.abs(x-p[k][i])<1e-9))))throw Error('Geometry check failed');
+ return {p,order,a,b};
+}
+function setup(v){
+ pause();variant=v;current=0;displayed=-1;const g=geometry(v);points=g.p;
+ const top=v===1?'Q':'K',right=v===1?'K':'P',other=v===1?'Q':'P';
+ $('v1').classList.toggle('active',v===1);$('v2').classList.toggle('active',v===2);$('v1').setAttribute('aria-pressed',v===1);$('v2').setAttribute('aria-pressed',v===2);
+ $('given').textContent='По рисунку: E ∈ AA₁, F ∈ AB, K ∈ '+(v===1?'CC₁':'D₁C₁');
+ steps=[
+ {duration:5,rule:'Исходные точки',title:'Заданы E, F и K',text:'Три точки определяют плоскость. На данном рисунке K лежит на ребре '+(v===1?'CC₁.':'D₁C₁.'),formula:'E ∈ AA₁, F ∈ AB, K ∈ '+(v===1?'CC₁':'D₁C₁')},
+ {duration:7,rule:'Правило 1',title:'Соединяем E и F',text:'Две точки сечения лежат в одной грани ABB₁A₁. Соединяем их отрезком.',formula:'EF ⊂ ABB₁A₁',face:'front',lines:[['E','F',.6,3,false]]},
+ {duration:9,rule:'Правило 2',title:'Строим точку '+other,text:'Передняя и задняя грани параллельны. Через K на задней грани проводим прямую, параллельную EF, до ребра '+(v===1?'D₁C₁.':'CC₁.'),formula:'K'+other+' ∥ EF',face:'back',lines:[['K',other,.6,3,true]],newPoints:[[other,3.7]]},
+ {duration:9,rule:'Вспомогательная точка',title:'Находим T',text:'Продлеваем линию '+top+right+' за '+right+' и ребро DC за C до пересечения в точке T.',formula:'T = '+top+right+' ∩ DC',face:'back',lines:[[right,'T',.7,2.5,true,true],['C','T',3.4,1.7,true,true]],newPoints:[['T',5.2]]},
+ {duration:9,rule:'Правило 1',title:'Находим G',text:'F и T лежат в плоскости нижней грани ABCD. Проводим FT до пересечения с ребром BC.',formula:'G = FT ∩ BC',face:'bottom',lines:[['F','G',.7,2.6,true],['G','T',3.4,2,true,true]],newPoints:[['G',3.4]]},
+ {duration:7,rule:'Правило 1',title:'Соединяем G и '+right,text:'Обе точки лежат в правой грани BCC₁B₁. Строим ещё одну сторону сечения.',formula:'G'+right+' ⊂ BCC₁B₁',face:'right',lines:[['G',right,.7,3,false]]},
+ {duration:9,rule:'Правило 2',title:'Находим R',text:'Верхняя и нижняя грани параллельны. Через '+top+' проводим прямую, параллельную FG, до ребра A₁D₁.',formula:top+'R ∥ FG',face:'top',lines:[[top,'R',.7,3,false]],newPoints:[['R',3.8]]},
+ {duration:7,rule:'Правило 1',title:'Соединяем R и E',text:'Точки R и E лежат в левой грани AA₁D₁D. Замыкаем контур.',formula:'RE ⊂ AA₁D₁D',face:'left',lines:[['R','E',.7,3,true]]},
+ {duration:6,rule:'Ответ',title:'Сечение построено!',text:'Искомое сечение — шестиугольник '+g.order.join('')+'. Все его стороны принадлежат граням параллелепипеда.',formula:g.order.join('')+' — шестиугольник'}
+ ];
+ total=0;for(const s of steps){s.start=total;total+=s.duration;}
+ svg.replaceChildren();draws=[];pointEls={};faceEls={};
+ const faceGroup=el('g',{});for(const [k,keys] of Object.entries(faces))faceEls[k]=el('polygon',{class:'face',points:poly(keys),opacity:0},faceGroup);
+ const hidden=el('g',{class:'edge hidden'}),visible=el('g',{class:'edge'});
+ [['A','D'],['D','C'],['D','D1']].forEach(([a,b])=>path(a,b,{},hidden));
+ [['A','B'],['B','C'],['C','C1'],['C1','D1'],['D1','A1'],['A1','A'],['B','B1'],['B1','A1'],['B1','C1']].forEach(([a,b])=>path(a,b,{},visible));
+ fill=el('polygon',{class:'section-fill',points:poly(g.order),opacity:0});
+ for(const [k,p] of Object.entries(vertices)){const [x,y]=project(p),[dx,dy]=vp[k];el('text',{class:'vlabel',x:x+dx,y:y+dy}).textContent=k.replace('1','₁');}
+ const helpers=el('g',{}),cuts=el('g',{});
+ for(const s of steps)for(const [a,b,offset,duration,dash,helper] of s.lines||[]){
+ const e=path(a,b,{class:helper?'helper':'cut'},helper?helpers:cuts), [x,y]=xy(a),[u,w]=xy(b);
+ draws.push({e,length:Math.hypot(u-x,w-y),start:s.start+offset,duration,dash,helper});
+ }
+ for(const [k,p] of Object.entries(points)){
+ const given=['E','F','K'].includes(k),group=el('g',{class:given?'given':k==='T'?'aux':'constructed'});
+ const [x,y]=project(p);let [dx,dy]=pLabels[k];if(k==='K'&&v===2){dx=-8;dy=-12;}
+ el('circle',{class:'dot',cx:x,cy:y,r:k==='T'?5:6.5},group);el('text',{class:'point-label',x:x+dx,y:y+dy},group).textContent=k;
+ let start=0;if(!given){for(const s of steps){const m=(s.newPoints||[]).find(a=>a[0]===k);if(m)start=s.start+m[1];}}
+ pointEls[k]={group,start,given};
+ }
+ $('checkText').textContent='В координатах, нормированных по трём рёбрам из A, плоскость имеет уравнение x − '+(v===1?'19y/18':'14y/15')+' + 5z/6 = 1/2. Она пересекает ровно шесть рёбер. Проверенные вершины: '+g.order.map(k=>k+'('+points[k].map(x=>Number(x.toFixed(4))).join('; ')+')').join(', ')+'.';
+ $('check').open=false;$('seek').max=total;$('steps').replaceChildren();
+ steps.forEach((s,i)=>{const b=document.createElement('button');b.textContent=i+1;b.title=s.title;b.setAttribute('aria-label','Этап '+(i+1)+': '+s.title);b.onclick=()=>go(i);$('steps').append(b);});
+ render();
+}
+function stageAt(t){for(let i=steps.length-1;i>=0;i--)if(t>=steps[i].start)return i;return 0;}
+function render(){if(!steps.length)return;const idx=stageAt(current),s=steps[idx],local=current-s.start;
+ for(const d of draws){const p=clamp((current-d.start)/d.duration);d.e.style.opacity=p===0?'0':d.helper&&idx===steps.length-1?String(1-clamp(local/1.5)):'1';if(p>=1&&d.dash){d.e.style.strokeDasharray=d.helper?'5 6':'10 6';d.e.style.strokeDashoffset='0';}else{d.e.style.strokeDasharray=d.length+' '+d.length;d.e.style.strokeDashoffset=String(d.length*(1-ease(p)));}}
+ for(const [k,p] of Object.entries(pointEls)){let opacity=p.given?1:ease(clamp((current-p.start)/.35));if(k==='T'&&idx===steps.length-1)opacity*=1-clamp(local/1.5);p.group.style.opacity=opacity;}
+ for(const [k,e] of Object.entries(faceEls))e.style.opacity=k===s.face?ease(clamp(local/.5))*(1-clamp((local-s.duration+.5)/.5)):0;
+ fill.style.opacity=idx===steps.length-1?ease(clamp(local/1.2)):0;
+ if(displayed!==idx){displayed=idx;$('stepindex').textContent='Этап '+(idx+1)+' из '+steps.length;$('rule').textContent=s.rule;$('stepTitle').textContent=s.title;$('details').textContent=s.text;$('formula').textContent=s.formula;$('check').hidden=idx!==steps.length-1;[...$('steps').children].forEach((b,i)=>{b.classList.toggle('current',i===idx);b.classList.toggle('done',i<idx);if(i===idx)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});}
+ $('seek').value=current;$('time').textContent=stamp(current)+' / '+stamp(total);$('prev').disabled=idx===0;$('next').disabled=idx===steps.length-1;$('play').disabled=playing;$('pause').disabled=!playing;
+}
+function tick(now){if(!playing)return;if(last!==null)current=Math.min(total,current+(now-last)/1000*rate);last=now;if(current>=total){playing=false;last=null;render();return;}render();raf=requestAnimationFrame(tick);}
+function play(){if(playing)return;if(current>=total)current=0;playing=true;last=null;render();raf=requestAnimationFrame(tick);}
+function pause(){playing=false;last=null;cancelAnimationFrame(raf);render();}
+function go(i){pause();i=Math.max(0,Math.min(steps.length-1,i));current=steps[i].start;render();play();}
+$('play').onclick=play;$('pause').onclick=pause;$('restart').onclick=()=>{pause();current=0;render();play();};$('prev').onclick=()=>go(stageAt(current)-1);$('next').onclick=()=>go(stageAt(current)+1);$('v1').onclick=()=>setup(1);$('v2').onclick=()=>setup(2);
+$('seek').addEventListener('input',e=>{pause();current=Number(e.target.value);render();});$('speed').onchange=e=>rate=Number(e.target.value);
+function fullLabel(){const enabled=Boolean(document.fullscreenElement||fallback);$('full').textContent=enabled?'⛶ Выйти':'⛶ На весь экран';$('full').setAttribute('aria-pressed',String(enabled));}
+async function fullscreen(){if(fallback){fallback=false;$('app').classList.remove('fullscreen-fallback');fullLabel();return;}if(document.fullscreenElement){try{await document.exitFullscreen();}catch{}return;}try{if(!document.documentElement.requestFullscreen)throw Error();await document.documentElement.requestFullscreen();}catch{fallback=true;$('app').classList.add('fullscreen-fallback');$('status').textContent='Включён режим показа во всём окне браузера.';fullLabel();}}
+$('full').onclick=fullscreen;document.addEventListener('fullscreenchange',fullLabel);
+document.addEventListener('keydown',e=>{if(e.target.closest('button,input,select,summary,a'))return;if(e.code==='Space'){e.preventDefault();playing?pause():play();}else if(e.key==='ArrowRight'){e.preventDefault();if(stageAt(current)<steps.length-1)go(stageAt(current)+1);}else if(e.key==='ArrowLeft'){e.preventDefault();if(stageAt(current)>0)go(stageAt(current)-1);}else if(e.key.toLowerCase()==='f'){e.preventDefault();fullscreen();}else if(e.key==='Escape'&&fallback)fullscreen();});
+setup(1);
+</script></body></html>
