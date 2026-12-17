@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Построение тетраэдра и пирамид</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1425;--panel:#121e31;--line:#e6e9ef;--text:#f4f1eb;--muted:#a9b7c8;--gold:#f4cf80;--mint:#c9dfa4;--cyan:#a5d9ec;--coral:#ff9179;--teal:#68d9c6}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--text);background:radial-gradient(ellipse at 43% 26%,#14253b 0%,var(--bg) 75%);min-height:100dvh}button,select,input{font:inherit}button,select{color:var(--text);background:#1b2a40;border:1px solid #394b64;border-radius:9px;padding:10px 14px;cursor:pointer;min-height:44px}button:hover,select:hover{border-color:var(--cyan);background:#253952}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}button:disabled{opacity:.36;cursor:default}button.primary{background:var(--cyan);border-color:var(--cyan);color:#101e2c;font-weight:bold}button[aria-pressed="true"]{border-color:var(--gold)}.app{max-width:1500px;margin:auto;padding:clamp(12px,2.2vw,32px);min-height:100dvh;display:flex;flex-direction:column;gap:16px}header{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:clamp(26px,3.3vw,53px);font-weight:normal;letter-spacing:-.025em;color:var(--cyan);margin:0}header p{margin:7px 0 0;color:var(--muted);font-size:clamp(14px,1.35vw,19px)}.stage{flex:1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:clamp(12px,2vw,30px);align-items:center}.diagram{min-width:0;position:relative}svg{width:100%;height:auto;max-height:65vh;display:block;overflow:visible}.edge{stroke:var(--line);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.hidden{stroke:#a5afc0;stroke-dasharray:7 8;opacity:.65}.vlabel{font-size:25px;font-style:italic;fill:var(--line);paint-order:stroke;stroke:#101b2c;stroke-width:3px}.point-label{font-size:28px;font-style:italic;paint-order:stroke;stroke:#101b2c;stroke-width:4px}.given{fill:var(--coral)}.constructed{fill:var(--teal)}.aux{fill:#a3b7d5}.cut,.helper{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}.cut{stroke:var(--gold);stroke-width:3.8}.helper{stroke:#8caed9;stroke-width:2.3}.dot{stroke:#0c1425;stroke-width:1.8;vector-effect:non-scaling-stroke}.face{fill:#83cde0;fill-opacity:.14;stroke:none}.section-fill{fill:#6ee5c8;fill-opacity:.26}.explain{border-left:1px solid #33455c;padding:clamp(15px,2.5vw,35px);min-width:0}.stepindex{font:14px Georgia,serif;letter-spacing:.09em;color:var(--muted);text-transform:uppercase}.rule{color:var(--mint);font-size:clamp(22px,2.5vw,35px);margin:14px 0 12px;font-weight:normal}.explain h2{font-size:clamp(24px,3vw,45px);line-height:1.16;margin:0 0 16px;font-weight:normal}.details{font-size:clamp(20px,2.15vw,30px);line-height:1.4;margin:0;min-height:3.9em}.formula{color:var(--gold);font-size:clamp(22px,2.7vw,36px);line-height:1.25;margin-top:20px;min-height:1.6em}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:14px;color:var(--muted);justify-content:center;margin:6px 0 0}.swatch{width:19px;display:inline-block;border-top:3px solid var(--gold);vertical-align:middle;margin-right:5px}.swatch.dashed{border-top:2px dashed #8caed9}.swatch.dotkey{width:9px;height:9px;background:var(--coral);border:none;border-radius:50%}.controls{border:1px solid #30425b;background:#101c2f;border-radius:15px;padding:14px 17px;display:flex;flex-direction:column;gap:12px}.track{display:flex;align-items:center;gap:12px}.track input{width:100%;accent-color:var(--cyan);height:22px;cursor:pointer}.track span{font-size:14px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}.buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.speed{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px}.steps{display:flex;flex-wrap:wrap;gap:6px}.steps button{border-radius:50%;min-height:32px;width:32px;padding:0;font-size:15px;color:var(--muted);border-color:#30425b;background:transparent}.steps button.current{color:#142236;background:var(--gold);border-color:var(--gold);font-weight:bold}.steps button.done{color:var(--gold);border-color:#7a715d}.note{font-size:13px;color:var(--muted);line-height:1.4;text-align:center;margin:0}.check{border:1px solid #3a4e65;border-radius:9px;padding:12px 15px;margin-top:18px;color:var(--muted);font-size:15px;line-height:1.55}.check summary{cursor:pointer;color:var(--cyan)}.check p{margin:8px 0 2px}.status{min-height:1.2em;color:var(--muted);font-size:13px}.fullscreen-fallback{position:fixed;inset:0;z-index:99;background:var(--bg);overflow:auto;max-width:none}.fullscreen-fallback svg{max-height:65vh}
+@media(max-width:760px){.app{gap:10px}.stage{grid-template-columns:1fr;gap:9px}.explain{border-left:0;border-top:1px solid #33455c;padding:12px 4px}.rule{margin:6px 0}.explain h2{margin-bottom:8px}.details{min-height:0}.formula{margin-top:10px;min-height:0}.check{margin-top:9px}.legend{font-size:12px;gap:9px}svg{max-height:49vh}.controls{padding:10px}.buttons button{padding:8px 11px}.speed{margin-left:0}header button{font-size:13px;padding:9px}.note{font-size:12px}}
+@media(min-width:761px) and (max-height:760px){.app{gap:9px;padding:14px 24px}.controls{padding:9px 13px;gap:6px}.explain{padding-top:5px;padding-bottom:5px}.rule{margin:8px 0}.explain h2{margin-bottom:12px}svg{max-height:60vh}.note{font-size:11px}}
+
+.variantbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.variantbar button{border-radius:8px}.variantbar button.active{background:#acd6e7;color:#102034;border-color:#acd6e7;font-weight:bold}.variantbar .hint{font-size:14px;color:var(--muted);margin-left:auto}.explain{padding-top:10px;padding-bottom:10px}.note{text-align:left}.stage{grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr)}@media(max-width:760px){.stage{grid-template-columns:1fr}.variantbar .hint{margin-left:0;flex-basis:100%}}
+
+.variantbar{display:flex;gap:7px;flex-wrap:wrap}.variantbar button.active{background:var(--cyan);color:#132235;border-color:var(--cyan);font-weight:bold}.construction{stroke:var(--line);stroke-width:2.7;fill:none;stroke-linecap:round;stroke-linejoin:round}.construction.helperline{stroke:#8da9ca;stroke-width:1.9}.construction.heightline{stroke:var(--teal);stroke-width:2.8}.construction.topline{stroke:var(--gold);stroke-width:3.4}.construction.cutdown{stroke:var(--gold);stroke-width:3.5}.facefill{stroke:none}.vertex{fill:var(--line);stroke:#121e31;stroke-width:1.2}.vertex.center{fill:var(--teal)}.vertex.top{fill:var(--gold)}.vertex.apex{fill:var(--coral)}.vlabel.center{fill:var(--teal)}.vlabel.top{fill:var(--gold)}.vlabel.apex{fill:var(--coral)}.vlabel{font-size:27px}.header-title{min-width:0}.fixed-explain{max-width:670px}.details{min-height:4em}.check{font-size:15px;margin-top:10px}.legend{gap:14px}.swatch.height{border-color:var(--teal);border-top-style:dashed}.swatch.base{border-color:var(--line)}#diagram{max-height:59vh}.note{text-align:center}.status{min-height:0}.status:empty{display:none}@media(max-width:760px){#diagram{max-height:47vh}.details{min-height:0}.variantbar button{font-size:13px;padding:8px 10px}.explain{padding:10px 4px}}
+</style></head>
+<body><main class="app" id="app">
+<header><div class="header-title"><h1 id="heading">Правильный тетраэдр</h1><p>Стереометрия · последовательное построение</p></div><button id="full" aria-label="Полноэкранный режим">⛶ На весь экран</button></header>
+<nav class="variantbar" aria-label="Выберите многогранник"><button id="tetr" class="active">Тетраэдр</button><button id="pyr">Четырёхугольная пирамида</button><button id="frus">Усечённая пирамида</button></nav>
+<section class="stage"><div class="diagram">
+<svg id="diagram" viewBox="75 35 610 480" role="img" aria-label="Пошаговое построение многогранника"></svg>
+<div class="legend"><span><i class="swatch base"></i>Рёбра</span><span><i class="swatch height"></i>Высота</span><span><i class="swatch dashed"></i>Вспомогательные линии</span><span><i class="swatch"></i>Сечение</span></div>
+</div><div class="explain fixed-explain" aria-live="polite"><div class="stepindex" id="stepindex"></div><div id="rule" class="rule"></div><h2 id="stepTitle"></h2><p id="details" class="details"></p><div class="formula" id="formula"></div><details class="check" id="check" hidden><summary>Почему построение верно?</summary><div id="checkText"></div></details></div></section>
+<section class="controls" aria-label="Управление"><div class="track"><input id="seek" type="range" min="0" value="0" step=".01" aria-label="Ход анимации"><span id="time"></span></div><div class="buttons"><button id="play" class="primary">▶ Пуск</button><button id="pause">Ⅱ Пауза</button><button id="restart">↻ Повторить</button><button id="prev">← Назад</button><button id="next">Далее →</button><div class="speed"><label for="speed">Скорость</label><select id="speed"><option value=".5">0,5×</option><option value=".75">0,75×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></div></div><div class="steps" id="steps" aria-label="Этапы"></div></section>
+<p class="note">Изображение в параллельной проекции: длины и углы на экране могут отличаться от пространственных. Пробел — пуск/пауза · ← / → — этапы · F — полный экран.</p><div id="status" class="status" role="status"></div>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id),svg=$('diagram'),NS='http://www.w3.org/2000/svg';
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>x*x*(3-2*x),stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const project=([x,y,z])=>[360+325*(x+.55*(y-.5)),410-325*(z+.4*(y-.5))];
+const el=(name,attrs,parent=svg)=>{const e=document.createElementNS(NS,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.appendChild(e);return e};
+const line=(a,b,type='',dash=false,fade=false,offset=.7,duration=2.3)=>({a,b,type,dash,fade,offset,duration});
+const point=(id,offset=.2,fade=false)=>({id,offset,fade});
+const step=(duration,rule,title,text,formula,lines=[],points=[],extra={})=>({duration,rule,title,text,formula,lines,points,...extra});
+const dist=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
+const midpoint=(a,b)=>a.map((x,i)=>(x+b[i])/2);
+const assert=(test,msg)=>{if(!test)throw Error('Проверка геометрии: '+msg)};
+const near=(a,b)=>Math.abs(a-b)<1e-9;
+function model(mode){
+ const tri=mode==='tetr',fr=mode==='frus',base=tri?['A','B','C']:['A','B','C','D'];
+ const points={A:[-.5,0,0],B:[.5,0,0],C:tri?[0,Math.sqrt(3)/2,0]:[.5,1,0],O:tri?[0,Math.sqrt(3)/6,0]:[0,.5,0]};
+ if(!tri)points.D=[-.5,1,0];
+ const h=tri?Math.sqrt(2/3):.9;points.S=[...points.O.slice(0,2),h];
+ if(tri){points.M=midpoint(points.B,points.C);points.N=midpoint(points.A,points.C);}
+ if(fr){for(const k of base)points[k+'1']=midpoint(points[k],points.S);points.O1=midpoint(points.O,points.S);}
+ for(let i=0;i<base.length;i++)assert(near(dist(points[base[i]],points[base[(i+1)%base.length]]),1),'стороны основания');
+ for(const k of base)assert(near(dist(points.S,points[k]),dist(points.S,points.A)),'боковые рёбра');
+ if(tri)assert(near(dist(points.S,points.A),1),'все шесть рёбер единичные');
+ else assert(near(dist(points.A,points.C),Math.SQRT2)&&near(dist(points.B,points.D),Math.SQRT2),'диагонали квадрата');
+ if(fr){for(let i=0;i<4;i++){assert(near(dist(points[base[i]+'1'],points[base[(i+1)%4]+'1']),.5),'верхнее основание');assert(near(points[base[i]+'1'][2],.45),'плоскость сечения');}assert(near(dist(points.O,points.O1),.45),'высота усечённой пирамиды');}
+ const steps=[
+ step(5,'Начало построения','Проводим ребро AB','Выбираем длину ребра основания a. На чертеже откладываем отрезок AB.','AB = a',[line('A','B')],[point('A'),point('B',3)]),
+ tri?step(8,'Правило 1','Строим равносторонний треугольник','В пространстве все стороны основания равны. На чертеже изображаем треугольник ABC в параллельной проекции.','AB = BC = CA = a',[line('B','C','',false,false,.5,2.5),line('C','A','',true,false,3.1,2.5)],[point('C',3)]):
+ step(9,'Правило 1','Строим квадрат ABCD','Квадрат в параллельной проекции изображаем параллелограммом. Противоположные стороны параллельны.','AB = BC = CD = DA = a',[line('B','C','',false,false,.5,2),line('C','D','',true,false,2.6,2),line('D','A','',true,false,4.7,2)],[point('C',2.5),point('D',4.6)]),
+ tri?step(9,'Правило 2','Находим центр O','Отмечаем середины M и N сторон BC и AC. Проводим медианы AM и BN; их пересечение — центр основания O.','O = AM ∩ BN',[line('A','M','helperline',true,true,.7,2.7),line('B','N','helperline',true,true,3.5,2.7)],[point('M',.2,true),point('N',.2,true),point('O',6.3)]):
+ step(8,'Правило 2','Находим центр O','Проводим диагонали AC и BD. Их точка пересечения — центр квадрата, основание высоты правильной пирамиды.','O = AC ∩ BD',[line('A','C','helperline',true,true,.6,2.6),line('B','D','helperline',true,true,3.3,2.6)],[point('O',6)]),
+ tri?step(9,'Правило 3','Восстанавливаем высоту OS','Из O проводим перпендикуляр к плоскости основания. Чтобы тетраэдр был правильным, высота должна равняться a√6/3.','OS = a√6/3',[line('O','S','heightline',true,false,.6,3.6)],[point('S',4.2)]):
+ step(8,'Правило 3','Восстанавливаем высоту OS','Из центра квадрата O проводим перпендикуляр к плоскости основания. На нём выбираем вершину S на заданной высоте.',(fr?'OS ⟂ (ABCD),  OS = H':'OS ⟂ (ABCD),  OS = h'),[line('O','S','heightline',true,fr,.6,3.6)],[point('S',4.2,fr)])
+ ];
+ if(tri){steps.push(step(10,'Правило 4','Строим боковые рёбра','Соединяем S с каждой вершиной основания. Все боковые рёбра равны ребру основания.','SA = SB = SC = a',[line('S','A','',false,false,.5,2.3),line('S','B','',false,false,3,2.3),line('S','C','',false,false,5.5,2.3)]),
+ step(7,'Результат','Правильный тетраэдр','Четыре равносторонние треугольные грани, четыре вершины и шесть равных рёбер.','4 вершины · 6 рёбер · 4 грани',[],[],{showFaces:true,result:true}));}
+ else if(!fr){steps.push(step(12,'Правило 4','Соединяем вершины','Из S проводим рёбра SA, SB, SC и SD. Ребро SD находится за видимыми гранями и обозначается штриховой линией.','SA = SB = SC = SD',[line('S','A','',false,false,.5,2.3),line('S','B','',false,false,3,2.3),line('S','C','',false,false,5.5,2.3),line('S','D','',true,false,8,2.3)]),
+ step(7,'Результат','Правильная четырёхугольная пирамида','Основание — квадрат, вершина находится над его центром. Боковые грани — равные равнобедренные треугольники.','5 вершин · 8 рёбер · 5 граней',[],[],{showFaces:true,result:true}));}
+ else {
+ const sideLines=[];base.forEach((k,i)=>{const dash=k==='D';sideLines.push(line('S',k+'1','',dash,true,.5+i*2.3,1.1),line(k+'1',k,'',dash,false,1.6+i*2.3,1.1));});
+ steps.push(step(12,'Правило 4','Строим полную пирамиду','Соединяем S с вершинами A, B, C и D. Получаем правильную четырёхугольную пирамиду.','SA = SB = SC = SD',sideLines),
+ step(8,'Правило 5','Проводим параллельную плоскость','На одинаковой доле каждого бокового ребра отмечаем точки A₁, B₁, C₁, D₁. Через них проходит плоскость, параллельная основанию.','(A₁B₁C₁D₁) ∥ (ABCD)',[],base.map((k,i)=>point(k+'1',.6+i*.8)),{cutPlane:true}),
+ step(11,'Правило 6','Строим верхнее основание','Соединяем соседние точки сечения. Получаем квадрат A₁B₁C₁D₁, подобный нижнему основанию.','A₁B₁ ∥ AB,  B₁C₁ ∥ BC',base.map((k,i)=>line(k+'1',base[(i+1)%4]+'1','topline',false,false,.6+i*2.1,2))),
+ step(8,'Правило 7','Убираем верхнюю пирамиду','Отсекаем пирамиду SA₁B₁C₁D₁. Остаётся усечённая пирамида с двумя параллельными квадратными основаниями.','(ABCD) ∥ (A₁B₁C₁D₁)',[],[],{removeTop:true,showFaces:true}),
+ step(8,'Правило 8','Обозначаем высоту','O и O₁ — центры нижнего и верхнего оснований. Отрезок OO₁ перпендикулярен обеим плоскостям. Высоту находим как разность высот полной и отсечённой пирамид.','OO₁ = OS − O₁S',[line('O','O1','heightline',true,false,1,3)],[point('O1',.3)],{removeTop:true,showFaces:true}),
+ step(7,'Результат','Правильная усечённая пирамида','Два основания — подобные квадраты. Четыре боковые грани — равные равнобедренные трапеции.','8 вершин · 12 рёбер · 6 граней',[],[],{removeTop:true,showFaces:true,result:true}));
+ }
+ const name=tri?'Правильный тетраэдр':fr?'Правильная усечённая четырёхугольная пирамида':'Правильная четырёхугольная пирамида';
+ const check=tri?'При ребре a радиус описанной окружности основания OA = a√3/3. По теореме Пифагора SA² = OS² + OA² = 2a²/3 + a²/3 = a². Следовательно, SA = SB = SC = a, и все грани равносторонние.':
+ fr?'Сечение параллельно основанию, поэтому верхняя пирамида подобна исходной. В демонстрации точки выбраны серединами боковых рёбер: сторона верхнего квадрата a/2, высота отсечённой пирамиды H/2, высота усечённой — H/2. Боковые грани — равные равнобедренные трапеции.':
+ 'Центр O равноудалён от всех вершин квадрата: OA = OB = OC = OD = a√2/2. Так как OS перпендикулярно основанию, SA = SB = SC = SD = √(h² + a²/2). Высота h может быть любой положительной. В демонстрации h = 0,9a.';
+ return {points,base,steps,name,check,tri,fr};
+}
+let mode='tetr',m,steps=[],total=0,current=0,playing=false,last=null,raf=0,rate=1,displayed=-1,draws=[],dots=[],regions=[],cutPlane, fallback=false;
+const labels={A:[-23,28],B:[10,28],C:[12,15],D:[-27,-3],O:[-28,20],S:[-8,-16],M:[13,10],N:[-29,-3],A1:[-36,7],B1:[7,15],C1:[12,-6],D1:[-34,-8],O1:[10,-8]};
+function setup(next){
+ pause();mode=next;m=model(mode);steps=m.steps;current=0;displayed=-1;total=0;steps.forEach(s=>{s.start=total;total+=s.duration;});
+ $('heading').textContent=m.name;$('checkText').textContent=m.check;$('check').open=false;
+ for(const k of ['tetr','pyr','frus']){$(k).classList.toggle('active',k===mode);$(k).setAttribute('aria-pressed',String(k===mode));}
+ svg.replaceChildren();draws=[];dots=[];regions=[];
+ const xy=k=>project(m.points[k]),poly=keys=>keys.map(k=>xy(k).join(',')).join(' ');
+ const layer=el('g',{});cutPlane=null;
+ const shades=['#3b81ad','#54b1b0'];for(let i=0;i<2;i++){const a=m.base[i],b=m.base[i+1];const keys=m.fr?[a,b,b+'1',a+'1']:[a,b,'S'];regions.push(el('polygon',{class:'facefill',points:poly(keys),fill:shades[i],opacity:0},layer));}
+ if(m.fr){regions.push(el('polygon',{class:'facefill',points:poly(m.base.map(k=>k+'1')),fill:'#e7c779',opacity:0},layer));cutPlane=el('polygon',{points:poly(m.base.map(k=>k+'1')),fill:'#f4cf80',opacity:0},layer);}
+ const hiddenLayer=el('g',{}), visibleLayer=el('g',{}), heightLayer=el('g',{}), dotLayer=el('g',{});
+ for(const s of steps){for(const l of s.lines){const [x,y]=xy(l.a),[u,v]=xy(l.b);const parent=l.type==='heightline'?heightLayer:l.dash?hiddenLayer:visibleLayer;
+ const e=el('path',{class:'construction '+l.type,d:'M '+x+' '+y+' L '+u+' '+v},parent);draws.push({...l,e,len:Math.hypot(u-x,v-y),start:s.start+l.offset});}
+ for(const p of s.points){const [x,y]=xy(p.id),[dx,dy]=labels[p.id],style=p.id==='S'?'apex':p.id.startsWith('O')?'center':p.id.endsWith('1')?'top':'';
+ const g=el('g',{},dotLayer);el('circle',{class:'vertex '+style,cx:x,cy:y,r:style?5.6:4.3},g);el('text',{class:'vlabel '+style,x:x+dx,y:y+dy},g).textContent=p.id.replace('1','₁');dots.push({...p,g,start:s.start+p.offset});}}
+ $('seek').max=total;$('steps').replaceChildren();steps.forEach((s,i)=>{const b=document.createElement('button');b.textContent=i+1;b.title=s.title;b.setAttribute('aria-label','Этап '+(i+1)+': '+s.title);b.onclick=()=>go(i);$('steps').append(b);});render();
+}
+function stageAt(t){for(let i=steps.length-1;i>=0;i--)if(t>=steps[i].start)return i;return 0;}
+function render(){if(!steps.length)return;const idx=stageAt(current),s=steps[idx],local=current-s.start;
+ const remove=steps.find(st=>st.removeTop),result=steps.find(st=>st.result);
+ const helperEnd=m.fr?remove.start:result.start;
+ for(const d of draws){const p=clamp((current-d.start)/d.duration);let opacity=p===0?0:1;
+ if(d.fade)opacity*=1-clamp((current-helperEnd)/1.7);
+ d.e.style.opacity=String(opacity);if(p>=1&&d.dash){d.e.style.strokeDasharray='7 7';d.e.style.strokeDashoffset='0';}else{d.e.style.strokeDasharray=d.len+' '+d.len;d.e.style.strokeDashoffset=String(d.len*(1-ease(p)));}}
+ for(const d of dots){let a=ease(clamp((current-d.start)/.4));if(d.fade)a*=1-clamp((current-helperEnd)/1.7);d.g.style.opacity=String(a);}
+ const startFace=steps.find(st=>st.showFaces).start;const faceOpacity=ease(clamp((current-startFace)/1.7));
+ regions.forEach((e,i)=>e.style.opacity=String((i===2?.25:i===0?.21:.28)*faceOpacity));
+ if(cutPlane){const c=steps.find(st=>st.cutPlane).start;cutPlane.style.opacity=String(.16*ease(clamp((current-c-3)/1.2))*(1-clamp((current-remove.start)/1.7)));}
+ if(displayed!==idx){displayed=idx;$('stepindex').textContent='Этап '+(idx+1)+' из '+steps.length;$('rule').textContent=s.rule;$('stepTitle').textContent=s.title;$('details').textContent=s.text;$('formula').textContent=s.formula;$('check').hidden=!s.result;[...$('steps').children].forEach((b,i)=>{b.classList.toggle('current',i===idx);b.classList.toggle('done',i<idx);if(i===idx)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});}
+ $('seek').value=current;$('time').textContent=stamp(current)+' / '+stamp(total);$('prev').disabled=idx===0;$('next').disabled=idx===steps.length-1;$('play').disabled=playing;$('pause').disabled=!playing;
+}
+function tick(now){if(!playing)return;if(last!==null)current=Math.min(total,current+(now-last)/1000*rate);last=now;if(current>=total){playing=false;last=null;render();return;}render();raf=requestAnimationFrame(tick);}
+function play(){if(playing)return;if(current>=total)current=0;playing=true;last=null;render();raf=requestAnimationFrame(tick);}
+function pause(){playing=false;last=null;cancelAnimationFrame(raf);render();}
+function go(i){pause();i=Math.max(0,Math.min(steps.length-1,i));current=steps[i].start;render();play();}
+$('play').onclick=play;$('pause').onclick=pause;$('restart').onclick=()=>{pause();current=0;render();play();};$('prev').onclick=()=>go(stageAt(current)-1);$('next').onclick=()=>go(stageAt(current)+1);
+for(const k of ['tetr','pyr','frus'])$(k).onclick=()=>setup(k);
+$('seek').addEventListener('input',e=>{pause();current=Number(e.target.value);render();});$('speed').onchange=e=>rate=Number(e.target.value);
+function fullLabel(){const enabled=Boolean(document.fullscreenElement||fallback);$('full').textContent=enabled?'⛶ Выйти':'⛶ На весь экран';$('full').setAttribute('aria-pressed',String(enabled));}
+async function fullscreen(){if(fallback){fallback=false;$('app').classList.remove('fullscreen-fallback');fullLabel();return;}if(document.fullscreenElement){try{await document.exitFullscreen();}catch{}return;}try{if(!document.documentElement.requestFullscreen)throw Error();await document.documentElement.requestFullscreen();}catch{fallback=true;$('app').classList.add('fullscreen-fallback');$('status').textContent='Включён показ во всём окне браузера.';fullLabel();}}
+$('full').onclick=fullscreen;document.addEventListener('fullscreenchange',fullLabel);
+document.addEventListener('keydown',e=>{if(e.target.closest('button,input,select,summary,a'))return;if(e.code==='Space'){e.preventDefault();playing?pause():play();}else if(e.key==='ArrowRight'){e.preventDefault();if(stageAt(current)<steps.length-1)go(stageAt(current)+1);}else if(e.key==='ArrowLeft'){e.preventDefault();if(stageAt(current)>0)go(stageAt(current)-1);}else if(e.key.toLowerCase()==='f'){e.preventDefault();fullscreen();}else if(e.key==='Escape'&&fallback)fullscreen();});
+setup('tetr');
+</script></body></html>
