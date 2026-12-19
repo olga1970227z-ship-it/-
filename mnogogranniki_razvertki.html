@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Многогранники и развёртки</title>
+<style>
+:root{color-scheme:dark;--bg:#0c162b;--panel:#111f38;--line:#304662;--text:#f4f5ee;--muted:#9db3cc;--gold:#f4cf80;--cyan:#a6d9ed;--mint:#8edcca}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 40% 5%,#1b304d,var(--bg) 68%);font-family:Georgia,'Times New Roman',serif;color:var(--text);min-height:100dvh}button,select,input{font:inherit}button,select{border:1px solid var(--line);background:#1b2d49;border-radius:10px;color:var(--text);padding:10px 14px;cursor:pointer;min-height:44px}button:hover,select:hover{border-color:var(--cyan)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}button:disabled{opacity:.38;cursor:default}.primary{background:var(--cyan);color:#10213a;border-color:var(--cyan);font-weight:bold}.app{margin:auto;max-width:1600px;padding:clamp(12px,2.2vw,30px);display:flex;flex-direction:column;gap:12px;min-height:100dvh}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:clamp(25px,3vw,48px);font-weight:normal;color:var(--cyan);margin:0}.subtitle{margin:4px 0 0;font-size:clamp(14px,1.4vw,18px);color:var(--muted)}.selectors{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.selectors label{color:var(--muted);font-size:15px}.selectors select{font-size:clamp(15px,1.4vw,21px);max-width:100%;min-width:270px}.tag{margin-left:auto;color:var(--gold);font-size:clamp(15px,1.4vw,20px)}.board{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:18px;background:#0d1930;overflow:hidden}.diagram{min-width:0;padding:10px 12px 4px;position:relative}.diagram+.diagram{border-left:1px solid var(--line)}.diagram h2{font-weight:normal;color:var(--muted);font-size:clamp(15px,1.6vw,23px);margin:4px 0 0;text-align:center}.diagram svg{display:block;width:100%;height:auto;max-height:49vh}.face{cursor:pointer;stroke:none}.face.hovered{stroke:#fff4b7;stroke-width:3.4;stroke-linejoin:round;filter:drop-shadow(0 0 4px #fff4b75e)}.edge{stroke:#edf2f7;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}.edge.hidden{stroke:#a0afc4;opacity:.65}.netedge{stroke:#e8edf4;stroke-width:2.4;fill:none;stroke-linecap:round}.fold{stroke:#d5e2ed;stroke-width:1.9;opacity:.9}.vertexlabel{font-size:17px;font-style:italic;fill:#f2f4f8;paint-order:stroke;stroke:#0d1930;stroke-width:3.5px}.facelabel{font-size:17px;fill:#f6f4e9;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:#13223b;stroke-width:3;pointer-events:none}.stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:2px 0 0;color:var(--muted);font-size:14px}.stats span{color:var(--gold)}.explain{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:clamp(12px,1.5vw,20px);display:grid;grid-template-columns:minmax(130px,.45fr) minmax(0,1.8fr) minmax(170px,.75fr);gap:18px;align-items:center}.step{font-size:13px;color:var(--muted);margin-bottom:5px}.rule{font-size:clamp(18px,2.15vw,30px);color:var(--mint);line-height:1.15}.explain h3{font-size:clamp(19px,2vw,29px);font-weight:normal;margin:0 0 5px}.explain p{font-size:clamp(15px,1.55vw,22px);line-height:1.35;margin:0;color:#e5e9f1}.formula{font-size:clamp(20px,2.3vw,32px);color:var(--gold);line-height:1.22}.controls{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:12px 15px}.track{display:flex;align-items:center;gap:12px}.track input{width:100%;accent-color:var(--cyan);cursor:pointer}.track span{color:var(--muted);white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}.buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.speed{margin-left:auto;display:flex;gap:8px;align-items:center;color:var(--muted)}.stages{display:flex;flex-wrap:wrap;gap:6px}.stages button{min-height:34px;font-size:13px;padding:6px 10px;border-radius:8px}.stages button.active{background:#e8c77d;color:#172742;border-color:#e8c77d}.legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:13px}.legend i{display:inline-block;width:19px;border-top:2px solid #e6ecf4;vertical-align:middle;margin-right:5px}.legend .dash{border-top-style:dashed}.legend .color{height:10px;width:10px;background:#74bfc5;border:0;border-radius:3px}.legend .gold{height:10px;width:10px;background:#dfad5d;border:0;border-radius:3px}.note{font-size:13px;color:var(--muted);margin:0;text-align:center}.selectedFace{min-height:1.4em;font-size:14px;text-align:center;color:#e8c77d;margin:4px 0}.fullFallback{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;max-width:none}.verify{border:1px solid var(--line);background:#0e1b30;border-radius:10px;padding:9px 13px;color:var(--muted);font-size:14px;line-height:1.5}.verify summary{cursor:pointer;color:var(--cyan)}.verify p{margin:6px 0 0}.badge{font-size:13px;color:var(--mint)}
+@media(max-width:720px){.board{grid-template-columns:1fr}.diagram+.diagram{border-left:0;border-top:1px solid var(--line)}.diagram svg{max-height:43vh}.explain{grid-template-columns:1fr;gap:8px}.tag{margin:0;flex-basis:100%}.buttons{gap:5px}.buttons button{padding:9px 11px}.speed{margin-left:0}.selectors select{min-width:0;flex:1}.app{gap:10px}.legend{font-size:12px}.diagram{padding:8px 6px 0}.stages button{font-size:12px}}@media(min-width:721px) and (max-height:800px){.app{gap:8px;padding:12px 20px}.diagram svg{max-height:44vh}.explain{padding:10px}.controls{padding:9px 12px;gap:6px}.note{font-size:11px}}
+</style></head>
+<body><main id="app" class="app">
+<header><div><h1>Многогранники и их развёртки</h1><p class="subtitle">Геометрия · построение шаг за шагом</p></div><button id="fullscreen" aria-label="Полноэкранный режим">⛶ На весь экран</button></header>
+<div class="selectors"><label for="shape">Фигура</label><select id="shape"><optgroup label="Куб и параллелепипеды"><option value="cube">Куб</option><option value="box">Прямоугольный параллелепипед</option><option value="oblique">Наклонный параллелепипед</option></optgroup><optgroup label="Прямые призмы"><option value="prism3">Треугольная призма</option><option value="prism4">Четырёхугольная призма (трапеция)</option><option value="prism5">Пятиугольная призма</option><option value="prism6">Шестиугольная призма</option></optgroup><optgroup label="Пирамиды"><option value="tetra">Правильный тетраэдр</option><option value="pyr3">Правильная треугольная пирамида</option><option value="pyr4">Правильная четырёхугольная пирамида</option><option value="pyr5">Правильная пятиугольная пирамида</option><option value="pyr6">Правильная шестиугольная пирамида</option><option value="frustum">Правильная усечённая четырёхугольная пирамида</option></optgroup></select><div class="tag" id="shapeType"></div></div>
+<section class="board"><div class="diagram"><h2>Пространственный чертёж</h2><svg id="solid" viewBox="0 0 620 440" role="img" aria-label="Построение многогранника"></svg></div><div class="diagram"><h2>Развёртка на плоскости</h2><svg id="net" viewBox="0 0 620 440" role="img" aria-label="Построение развёртки многогранника"></svg></div></section>
+<div class="legend"><span><i class="color"></i>Боковые грани</span><span><i class="gold"></i>Основания</span><span><i class="dash"></i>Невидимое ребро / линия сгиба</span></div><div class="selectedFace" id="faceInfo">Нажмите на грань, чтобы увидеть её на обоих чертежах.</div>
+<section class="explain" aria-live="polite"><div><div id="stepnum" class="step"></div><div id="rule" class="rule"></div></div><div><h3 id="stepTitle"></h3><p id="stepText"></p></div><div id="formula" class="formula"></div></section>
+<div id="stats" class="stats"></div>
+<section class="controls"><div class="track"><input type="range" id="timeline" min="0" max="1" value="0" step=".01" aria-label="Ход анимации"><span id="time">0:00</span></div><div class="buttons"><button class="primary" id="play">▶ Пуск</button><button id="pause">Ⅱ Пауза</button><button id="repeat">↻ Повторить</button><button id="prev">← Назад</button><button id="next">Далее →</button><button id="end">Показать всё</button><div class="speed"><label for="speed">Скорость</label><select id="speed"><option value=".5">0,5×</option><option value=".75">0,75×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></div></div><div class="stages" id="stages"></div></section>
+<details class="verify"><summary>Математическая проверка и свойства</summary><p id="verifyText"></p></details><p class="note">Плавное построение рёбер и граней. Развёртка сохраняет истинные длины; пространственный чертёж показан в параллельной проекции. Пробел — пуск/пауза, ←/→ — этапы, F — полный экран.</p></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,n)=>a.map(x=>x*n),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),len=a=>Math.hypot(...a),norm=a=>mul(a,1/len(a)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],cross2=(a,b)=>a[0]*b[1]-a[1]*b[0],avg=a=>a[0].map((_,i)=>a.reduce((s,p)=>s+p[i],0)/a.length),near=(a,b)=>Math.abs(a-b)<1e-7;
+const bounded=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=bounded(x);return x*x*(3-2*x)},assert=(ok,msg)=>{if(!ok)throw Error(msg)};
+const letters='ABCDEFGH',sideColors=['#57a8b9','#68bba0','#788ecc','#6e9cc2','#a086bb','#6bb4bf'],baseColors=['#d6a652','#e8c67a'];
+const regular=(n,a)=>{const r=a/(2*Math.sin(Math.PI/n));return Array.from({length:n},(_,i)=>{const t=-Math.PI/2-Math.PI/n+2*Math.PI*i/n;return [r*Math.cos(t),r*Math.sin(t)]})};
+const rect=(a,b)=>[[-a/2,-b/2],[a/2,-b/2],[a/2,b/2],[-a/2,b/2]];
+const names={cube:'Куб',box:'Прямоугольный параллелепипед',oblique:'Наклонный параллелепипед',prism3:'Правильная треугольная призма',prism4:'Прямая призма с трапецией в основании',prism5:'Правильная пятиугольная призма',prism6:'Правильная шестиугольная призма',tetra:'Правильный тетраэдр',pyr3:'Правильная треугольная пирамида',pyr4:'Правильная четырёхугольная пирамида',pyr5:'Правильная пятиугольная пирамида',pyr6:'Правильная шестиугольная пирамида',frustum:'Правильная усечённая четырёхугольная пирамида'};
+function model(key){
+ const pyramid=key==='tetra'||key.startsWith('pyr'),fr=key==='frustum',prism=!pyramid&&!fr;
+ let base,h,shift=[0,0],ratio=1,props='',n;
+ if(key==='cube'){base=rect(2,2);h=2;props='Все грани — равные квадраты. Все 12 рёбер равны.';}
+ else if(key==='box'){base=rect(3,2);h=1.6;props='Все шесть граней — прямоугольники; противоположные грани равны и параллельны.';}
+ else if(key==='oblique'){base=rect(2.6,1.8);h=2;shift=[.33,0];props='Все грани — параллелограммы. Боковые рёбра равны, параллельны и не перпендикулярны основанию.';}
+ else if(key==='prism4'){base=[[-1.5,-.8],[1.5,-.8],[.9,.8],[-.9,.8]];h=2.1;props='Основания — равные трапеции, боковые грани — прямоугольники.';}
+ else if(fr){base=rect(3,3);h=1.8;ratio=.5;props='Основания — подобные квадраты. Боковые грани — равные равнобедренные трапеции.';}
+ else if(pyramid){n=key==='tetra'?3:Number(key.slice(-1));base=regular(n,2);h=key==='tetra'?2*Math.sqrt(2/3):2.25;props=key==='tetra'?'Все 4 грани — равносторонние треугольники. Все 6 рёбер равны.':'Основание — правильный многоугольник. Вершина над центром основания; боковые грани — равные равнобедренные треугольники.';}
+ else{n=Number(key.slice(-1));base=regular(n,2);h=2.1;props='Основания — равные правильные многоугольники. Боковые грани — прямоугольники.';}
+ n=base.length;const vertices=base.map(p=>[...p,0]),labels=base.map((_,i)=>letters[i]);
+ if(pyramid){vertices.push([0,0,h]);labels.push('S')}else{for(let i=0;i<n;i++){vertices.push([base[i][0]*ratio+shift[0],base[i][1]*ratio+shift[1],h]);labels.push(letters[i]+'₁')}}
+ const faces=[];const face=(ids,label,kind,index)=>({ids,label,kind,color:kind==='side'?sideColors[index%sideColors.length]:baseColors[index%2],index:faces.length});
+ faces.push(face([...Array(n).keys()].reverse(),'Основание 1','base',0));
+ if(!pyramid)faces.push(face(Array.from({length:n},(_,i)=>i+n),'Основание 2','base',1));
+ const sideStart=faces.length;
+ for(let i=0;i<n;i++){let j=(i+1)%n;faces.push(face(pyramid?[i,j,n]:[i,j,j+n,i+n], 'Грань '+labels[i]+labels[j]+(pyramid?'S':labels[j+n]+labels[i+n]),'side',i));}
+ if(pyramid)faces[0].label='Основание';
+ const edges=new Map();for(const f of faces){for(let i=0;i<f.ids.length;i++){const a=f.ids[i],b=f.ids[(i+1)%f.ids.length],id=[a,b].sort((x,y)=>x-y).join('-');if(!edges.has(id))edges.set(id,{a,b,faces:[]});edges.get(id).faces.push(f.index)}}
+ assert([...edges.values()].every(e=>e.faces.length===2),'Неверная топология: '+key);assert(vertices.length-edges.size+faces.length===2,'Формула Эйлера: '+key);
+ const solid={key,name:names[key],n,base,h,vertices,labels,faces,edges:[...edges.values()],sideStart,pyramid,fr,prism,props,ratio};
+ if(key==='tetra')assert(solid.edges.every(e=>near(len(sub(vertices[e.a],vertices[e.b])),2)),'Рёбра тетраэдра');
+ if(key==='cube')assert(solid.edges.every(e=>near(len(sub(vertices[e.a],vertices[e.b])),2)),'Рёбра куба');
+ return solid;
+}
+// Isometric placement of a real planar face along the specified directed edge.
+// The new face is placed on the opposite side of the hinge from the parent.
+function place(m,f,a,b,p,q,parentCenter){
+ const va=m.vertices[a],vb=m.vertices[b],u=norm(sub(vb,va)),axis=norm(sub(q,p));
+ assert(near(len(sub(vb,va)),len(sub(q,p))),'Длина ребра при раскладывании');
+ const other=f.ids.find(i=>i!==a&&i!==b&&len(cross(sub(m.vertices[i],va),u))>1e-7);
+ const w0=sub(m.vertices[other],va),w=norm(sub(w0,mul(u,dot(w0,u))));
+ let side=[-axis[1],axis[0]];if(parentCenter&&dot(sub(parentCenter,p),side)>0)side=mul(side,-1);
+ return f.ids.map(i=>{const v=sub(m.vertices[i],va);return add(p,add(mul(axis,dot(v,u)),mul(side,dot(v,w))))});
+}
+function attach(m,layouts,id,a,b,parentId){
+ const f=m.faces[id],g=m.faces[parentId],poly=layouts[parentId];assert(g.ids.includes(a)&&g.ids.includes(b),'Общее ребро');
+ layouts[id]=place(m,f,a,b,poly[g.ids.indexOf(a)],poly[g.ids.indexOf(b)],avg(poly));
+}
+function buildNet(m){
+ const {n,faces,sideStart:st}=m,L={};let order=[];
+ if(m.prism){
+  // First lateral face, then the adjacent lateral faces, cut between last and first.
+  const first=faces[st],a=first.ids[0],b=first.ids[1],d=len(sub(m.vertices[b],m.vertices[a]));
+  L[st]=place(m,first,a,b,[0,0],[d,0],null);order.push(st);
+  for(let i=1;i<n;i++){attach(m,L,st+i,i,i+n,st+i-1);order.push(st+i);}
+  // For oblique body, try all available boundary edges for the bases.
+  let valid=false;
+  for(let i=0;i<n&&!valid;i++)for(let j=0;j<n&&!valid;j++){
+   attach(m,L,0,i,(i+1)%n,st+i);attach(m,L,1,j+n,(j+1)%n+n,st+j);
+   if(noOverlap(L))valid=true;
+  }
+  assert(valid,'Развёртка призмы перекрывается: '+m.key);order.push(0,1);
+ }else{
+  L[0]=faces[0].ids.map(i=>m.base[i]);order.push(0);
+  for(let i=0;i<n;i++){attach(m,L,st+i,i,(i+1)%n,0);order.push(st+i)}
+  if(m.fr){let ok=false;for(let i=0;i<n&&!ok;i++){attach(m,L,1,i+n,(i+1)%n+n,st+i);ok=noOverlap(L)}assert(ok,'Развёртка усечённой пирамиды');order.push(1)}
+ }
+ for(const f of faces){const p=L[f.index];assert(p&&p.length===f.ids.length,'Полный набор граней');for(let i=0;i<p.length;i++)for(let j=0;j<i;j++)assert(near(len(sub(p[i],p[j])),len(sub(m.vertices[f.ids[i]],m.vertices[f.ids[j]]))),'Конгруэнтность грани: '+m.key);}
+ assert(noOverlap(L),'Перекрытие развёртки '+m.key);return {layouts:L,order};
+}
+function signedArea(poly){let v=0;for(let i=0;i<poly.length;i++)v+=cross2(poly[i],poly[(i+1)%poly.length]);return v/2}
+function intersectArea(p,q){
+ let out=p.slice(),clip=signedArea(q)<0?q.slice().reverse():q;
+ for(let j=0;j<clip.length&&out.length;j++){const a=clip[j],b=clip[(j+1)%clip.length],v=sub(b,a),inp=out;out=[];const f=x=>cross2(v,sub(x,a));for(let i=0;i<inp.length;i++){const u=inp[i],w=inp[(i+1)%inp.length],fu=f(u),fw=f(w),inU=fu>=-1e-9,inW=fw>=-1e-9;if(inU&&inW)out.push(w);else if(inU!==inW){const t=fu/(fu-fw);out.push(add(u,mul(sub(w,u),t)));if(inW)out.push(w)}}}
+ return out.length<3?0:Math.abs(signedArea(out));
+}
+function noOverlap(L){const p=Object.values(L);for(let i=0;i<p.length;i++)for(let j=0;j<i;j++)if(intersectArea(p[i],p[j])>1e-7)return false;return true}
+function getSteps(m){
+ const n=m.n,b=m.pyramid?'многоугольник':m.fr?'квадрат':'многоугольник';
+ const baseRule=m.key==='cube'?'Строим квадрат ABCD.':m.key==='box'||m.key==='oblique'?'Строим прямоугольник ABCD.':m.key==='prism4'?'Строим трапецию ABCD.':'Строим правильный '+n+'-угольник.';
+ const second=m.pyramid?'Из центра основания восстанавливаем перпендикуляр к его плоскости. Отмечаем вершину S; проводим боковые рёбра из S к вершинам основания.':m.fr?'Над центром основания строим меньший параллельный квадрат и соединяем соответствующие вершины.':'Из каждой вершины проводим равные и параллельные боковые рёбра'+(m.key==='oblique'?'. Затем соединяем их верхние концы.':', перпендикулярные основанию. Затем соединяем их верхние концы.');
+ return [
+ {title:'Основание',rule:'Шаг 1',text:baseRule+' Сохраняем циклический порядок вершин.',formula:m.key==='cube'?'AB = BC = CD = DA':m.key==='prism4'?'AB ∥ CD':m.key==='box'||m.key==='oblique'?'AB ∥ CD, AD ∥ BC':n+' сторон основания',d:6},
+ {title:m.pyramid?'Вершина и боковые рёбра':m.fr?'Верхнее основание и боковые рёбра':'Боковые рёбра и верхнее основание',rule:'Шаг 2',text:second,formula:m.pyramid?'SO ⟂ (основание)':m.fr?'(A₁B₁C₁D₁) ∥ (ABCD)':'AA₁ ∥ BB₁ ∥ CC₁',d:9},
+ {title:'Многогранник построен',rule:'Шаг 3',text:m.props+' Невидимые рёбра показаны штриховыми линиями.',formula:m.vertices.length+' верш. · '+m.edges.length+' рёб. · '+m.faces.length+' гран.',d:6},
+ {title:m.prism?'Разворачиваем боковые грани':'Разворачиваем основание и боковые грани',rule:'Шаг 4',text:m.prism?'Разрезаем боковую поверхность вдоль одного ребра и раскладываем грани в цепочку. Общие рёбра становятся линиями сгиба.':m.pyramid?'Размещаем основание на плоскости; к каждой его стороне присоединяем соответствующий боковой треугольник.':'Размещаем нижний квадрат на плоскости; к каждой стороне присоединяем боковую трапецию.',formula:m.prism?n+' боковых граней':m.fr?'4 трапеции':n+' треугольников',d:9},
+ {title:'Завершаем развёртку',rule:'Шаг 5',text:m.prism?'Присоединяем два основания по общим рёбрам. Их размеры точно равны размерам оснований многогранника.':m.fr?'К внешнему ребру одной трапеции присоединяем верхний квадрат.':'Проверяем каждую линию сгиба и длины сторон. Основание и все боковые грани уже разложены на плоскости.',formula:m.faces.length+' граней на плоскости',d:7},
+ {title:'Готовая развёртка',rule:'Итог',text:'Грани соответствуют друг другу по цветам. Нажмите на любую грань развёртки, чтобы выделить её на пространственном чертеже. Сверьте формулу Эйлера.',formula:'В − Р + Г = 2',d:8}
+ ].map((s,i,a)=>({...s,start:a.slice(0,i).reduce((v,x)=>v+x.d,0)}));
+}
+const E=(tag,attrs={},parent)=>{const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(parent)parent.appendChild(e);return e};
+const pathstr=p=>p.map((a,i)=>(i?'L':'M')+a.map(x=>x.toFixed(4)).join(' ')).join(' ');
+const polygon=p=>p.map(a=>a.map(x=>x.toFixed(4)).join(',')).join(' ');
+const camera=norm([4,-6,4.5]),horizontal=norm([6,4,0]),vertical=norm(cross(camera,horizontal)),projection=p=>[dot(p,horizontal),-dot(p,vertical)];
+function fit(points,w=620,h=440,margin=48){const x=points.map(p=>p[0]),y=points.map(p=>p[1]),lo=[Math.min(...x),Math.min(...y)],hi=[Math.max(...x),Math.max(...y)],s=Math.min((w-2*margin)/(hi[0]-lo[0]||1),(h-2*margin)/(hi[1]-lo[1]||1));const c=mul(add(lo,hi),.5);return p=>[w/2+(p[0]-c[0])*s,h/2+(p[1]-c[1])*s]}
+const textAt=(svg,p,txt,cls,anchor='middle')=>{const e=E('text',{x:p[0],y:p[1],class:cls,'text-anchor':anchor},svg);e.textContent=txt;return e};
+const tickTime=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+let m,net,steps,total,t=0,playing=false,last=null,raf=0,rate=1,stageIndex=-1,chosen=-1,solidFaces=[],solidEdges=[],vertexEls=[],netFaces=[],netLines=[],foldEls=[],netLabels=[],aux=null,fallback=false;
+function setHighlight(id){chosen=chosen===id?-1:id;for(const e of [...solidFaces,...netFaces]){if(e)e.el.classList.toggle('hovered',e.id===chosen)}render();const f=m.faces[chosen];$('faceInfo').textContent=f?f.label+' · '+(f.kind==='side'?(m.pyramid?'треугольник':m.fr?'трапеция':m.key==='oblique'?'параллелограмм':m.key==='cube'?'квадрат':'прямоугольник'):'основание'):'Нажмите на грань, чтобы выделить её на обоих чертежах.'}
+function configureFace(el,id){el.onclick=()=>setHighlight(id);el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label',m.faces[id].label);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();setHighlight(id)}}}
+function renderSolid(){
+ const svg=$('solid');svg.replaceChildren();solidFaces=[];solidEdges=[];vertexEls=[];aux=null;
+ const proj=m.vertices.map(projection),map=fit(proj,620,440,62),p=proj.map(map),center=avg(p),fcenter=avg(m.vertices);
+ const planes=m.faces.map(f=>{let a=m.vertices[f.ids[0]],b=m.vertices[f.ids[1]],c=m.vertices[f.ids[2]],n=norm(cross(sub(b,a),sub(c,a)));if(dot(n,sub(fcenter,a))>0)n=mul(n,-1);return {f,visible:dot(n,camera)>1e-8,depth:avg(f.ids.map(i=>[dot(m.vertices[i],camera)]))[0]}});
+ const g=E('g',{},svg);for(const plane of planes.sort((a,b)=>a.depth-b.depth)){const f=plane.f,el=E('polygon',{points:polygon(f.ids.map(i=>p[i])),fill:f.color,class:'face'},g);configureFace(el,f.index);solidFaces.push({el,id:f.index,visible:plane.visible});}
+ const byId=new Map(planes.map(pl=>[pl.f.index,pl.visible]));
+ const grp=E('g',{},svg);for(const [i,e] of m.edges.entries()){
+  const hidden=!e.faces.some(id=>byId.get(id)),a=p[e.a],b=p[e.b],base=e.a<m.n&&e.b<m.n,el=E('path',{d:pathstr([a,b]),class:'edge'+(hidden?' hidden':'')},grp);solidEdges.push({el,hidden,len:len(sub(a,b)),base,e,index:i});}
+ if(m.pyramid){const o=map(projection([0,0,0])),v=p[m.n],g=E('g',{},svg);E('path',{d:pathstr([o,v]),stroke:'#f4cf80','stroke-width':1.8,'stroke-dasharray':'5 6',fill:'none'},g);E('circle',{cx:o[0],cy:o[1],r:3.3,fill:'#f4cf80'},g);const lab=textAt(g,[o[0]+13,o[1]+17],'O','vertexlabel');lab.setAttribute('fill','#f4cf80');aux=g;}
+ for(let i=0;i<p.length;i++){const q=p[i],delta=sub(q,center),u=len(delta)>1e-4?norm(delta):[.7,-.7],pos=add(q,mul(u,19)),g=E('g',{},svg);E('circle',{cx:q[0],cy:q[1],r:3.3,fill:'#f5e7c5'},g);const l=textAt(g,[pos[0],pos[1]+5],m.labels[i],'vertexlabel');vertexEls.push({el:g,id:i});}
+}
+function renderNet(){
+ const svg=$('net');svg.replaceChildren();netFaces=[];netLines=[];foldEls=[];netLabels=[];
+ const all=Object.values(net.layouts).flat(),map=fit(all.map(p=>[p[0],-p[1]]),620,440,40),coords={};for(const [id,poly] of Object.entries(net.layouts))coords[id]=poly.map(p=>map([p[0],-p[1]]));
+ const pos={};net.order.forEach((id,i)=>pos[id]=i);
+ const g=E('g',{},svg);for(const id of net.order){const f=m.faces[id],poly=coords[id],el=E('polygon',{points:polygon(poly),fill:f.color,class:'face'},g);configureFace(el,id);netFaces.push({id,el,pos:pos[id]});}
+ const edges=new Map(),key=p=>p.map(v=>Math.round(v*10000)).join(':');
+ for(const f of m.faces){const poly=coords[f.index];for(let i=0;i<poly.length;i++){let a=poly[i],b=poly[(i+1)%poly.length],k=[key(a),key(b)].sort().join('|');if(!edges.has(k))edges.set(k,{a,b,ids:[]});edges.get(k).ids.push(f.index)}}
+ for(const e of edges.values()){const el=E('path',{d:pathstr([e.a,e.b]),class:'netedge'},svg);netLines.push({el,len:len(sub(e.a,e.b)),ids:e.ids,pos:Math.min(...e.ids.map(id=>pos[id]))});}
+ for(const id of net.order){const f=m.faces[id],q=avg(coords[id]),lab=f.kind==='side'?'Б'+String(id-m.sideStart+1):m.pyramid?'Осн.':'Осн. '+(id+1),el=textAt(svg,q,lab,'facelabel');netLabels.push({el,id,pos:pos[id]});}
+}
+function activeStage(){for(let i=steps.length-1;i>=0;i--)if(t>=steps[i].start)return i;return 0}
+function stageProgress(i){return bounded((t-steps[i].start)/steps[i].d)}
+function stagger(prog,i,n){return ease((prog*(n+1)-i)/1.4)}
+function edgeDraw(e,p,dash){e.el.style.opacity=p>0?'1':'0';if(p>=.999){e.el.style.strokeDasharray=dash?'7 6':'none';e.el.style.strokeDashoffset='0';}else{e.el.style.strokeDasharray=e.len+' '+e.len;e.el.style.strokeDashoffset=String(e.len*(1-p));}}
+function netProgress(id){const order=net.order,split=m.prism?m.n:m.fr?m.n+1:order.length,pos=order.indexOf(id);if(pos<split)return stagger(stageProgress(3),pos,split);return stagger(stageProgress(4),pos-split,order.length-split)}
+function render(){
+ if(!m)return;const idx=activeStage(),s=steps[idx],baseE=solidEdges.filter(e=>e.base),upperE=solidEdges.filter(e=>!e.base);
+ baseE.forEach((e,i)=>edgeDraw(e,stagger(stageProgress(0),i,baseE.length),e.hidden));
+ upperE.forEach((e,i)=>edgeDraw(e,stagger(stageProgress(1),i,upperE.length),e.hidden));
+ const fill=ease(stageProgress(2)*2);for(const f of solidFaces){const selected=f.id===chosen,op=f.visible?(.25+(selected?.35:0))*fill:selected?.14*fill:0;f.el.style.opacity=String(op);f.el.style.pointerEvents=(f.visible||selected)&&fill>.2?'auto':'none';}
+ if(aux)aux.style.opacity=String(ease(stageProgress(1)*3));
+ for(const v of vertexEls){const prog=v.id<m.n?stageProgress(0):stageProgress(1);v.el.style.opacity=String(ease(prog*2));}
+ for(const f of netFaces){const p=netProgress(f.id);f.el.style.opacity=String(ease(p)*(.57+(f.id===chosen?.28:0)));f.el.style.pointerEvents=p>.5?'auto':'none';}
+ for(const e of netLines){const p=Math.max(...e.ids.map(netProgress)),isFold=e.ids.length>1&&e.ids.every(x=>netProgress(x)>.98);edgeDraw(e,p,isFold);e.el.classList.toggle('fold',isFold);}
+ for(const f of netLabels){f.el.style.opacity=String(ease((netProgress(f.id)-.5)*2))}
+ if(idx!==stageIndex){stageIndex=idx;$('stepnum').textContent='Этап '+(idx+1)+' из '+steps.length;$('rule').textContent=s.rule;$('stepTitle').textContent=s.title;$('stepText').textContent=s.text;$('formula').textContent=s.formula;[...$('stages').children].forEach((b,i)=>{b.classList.toggle('active',i===idx);b.setAttribute('aria-current',i===idx?'step':'false')})}
+ $('timeline').value=t;$('time').textContent=tickTime(t)+' / '+tickTime(total);$('play').disabled=playing;$('pause').disabled=!playing;$('prev').disabled=idx===0;$('next').disabled=idx===steps.length-1;
+}
+function setup(key){
+ pause();m=model(key);net=buildNet(m);steps=getSteps(m);total=steps.at(-1).start+steps.at(-1).d;t=0;chosen=-1;stageIndex=-1;
+ $('shapeType').textContent=m.name;$('timeline').max=total;$('faceInfo').textContent='Нажмите на грань, чтобы выделить её на обоих чертежах.';$('stats').textContent='Вершины: '+m.vertices.length+'   ·   Рёбра: '+m.edges.length+'   ·   Грани: '+m.faces.length+'   ·   '+m.vertices.length+' − '+m.edges.length+' + '+m.faces.length+' = 2';
+ $('verifyText').textContent=m.props+' Проверка развёртки: все '+m.faces.length+' граней присутствуют, попарные расстояния между вершинами каждой грани совпадают с пространственной моделью, площади перекрытий равны нулю. Формула Эйлера: '+m.vertices.length+' − '+m.edges.length+' + '+m.faces.length+' = 2.';
+ $('stages').replaceChildren();steps.forEach((s,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+s.title;b.onclick=()=>go(i);$('stages').appendChild(b)});renderSolid();renderNet();render();
+}
+function tick(now){if(!playing)return;if(last!==null)t=Math.min(total,t+(now-last)*rate/1000);last=now;if(t>=total){playing=false;last=null;render();return;}render();raf=requestAnimationFrame(tick)}
+function play(){if(playing)return;if(t>=total)t=0;playing=true;last=null;render();raf=requestAnimationFrame(tick)}
+function pause(){playing=false;last=null;cancelAnimationFrame(raf);render()}
+function go(i){pause();t=steps[Math.max(0,Math.min(steps.length-1,i))].start;render();play()}
+$('shape').onchange=e=>setup(e.target.value);$('play').onclick=play;$('pause').onclick=pause;$('repeat').onclick=()=>{pause();t=0;play()};$('prev').onclick=()=>go(activeStage()-1);$('next').onclick=()=>go(activeStage()+1);$('end').onclick=()=>{pause();t=total;render()};$('speed').onchange=e=>rate=Number(e.target.value);$('timeline').oninput=e=>{const value=Number(e.target.value);pause();t=value;render()};
+function fullLabel(){const f=!!document.fullscreenElement||fallback;$('fullscreen').textContent=f?'⛶ Выйти':'⛶ На весь экран';$('fullscreen').setAttribute('aria-pressed',String(f))}
+async function fullscreen(){if(fallback){fallback=false;$('app').classList.remove('fullFallback');fullLabel();return}if(document.fullscreenElement){try{await document.exitFullscreen()}catch{}return}try{if(!document.documentElement.requestFullscreen)throw Error();await document.documentElement.requestFullscreen()}catch{fallback=true;$('app').classList.add('fullFallback');fullLabel()}}
+$('fullscreen').onclick=fullscreen;document.addEventListener('fullscreenchange',fullLabel);document.addEventListener('keydown',e=>{if(e.target.closest('button,select,input,summary,[role=button]'))return;if(e.code==='Space'){e.preventDefault();playing?pause():play()}else if(e.key==='ArrowRight'){e.preventDefault();if(activeStage()<steps.length-1)go(activeStage()+1)}else if(e.key==='ArrowLeft'){e.preventDefault();if(activeStage()>0)go(activeStage()-1)}else if(e.key.toLowerCase()==='f'){e.preventDefault();fullscreen()}else if(e.key==='Escape'&&fallback)fullscreen()});
+setup('cube');
+</script></body></html>
